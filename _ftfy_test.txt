@@ -1,0 +1,28 @@
+#### temp_vi.json L8
+ RAW: "loading_title": "Äang má»Ÿ NewsFlow AI",
+ FIX: "loading_title": "Đang mở NewsFlow AI",
+
+#### temp_vi.json L9
+ RAW: "loading_status": "Äang chuáº©n bá»‹ cÆ¡ sá»Ÿ dá»¯ liá»‡u, dá»‹ch vá»¥ vÃ  cÃ i Ä‘áº·t Ä‘Ã£ lÆ°u...",
+ FIX: "loading_status": "Đang chuẩn bị cơ sở dữ liệu, dịch vụ và cài đặt đã lưu...",
+
+#### app/ui/reup_tab.py L679
+ RAW: section = ReupPanel("Cháº¿ đứ đĂng")
+ FIX: section = ReupPanel("Chế đứ đĂng")
+
+#### app/core/auto_translate/stages/translate.py L548
+ RAW: ctx.log(f"DáÂ»â€¹ch: Ã„â€˜ÃƒÂ£ xuáÂºÂ¥t translated.srt/ass -> {translated_srt} | {translated_ass}")
+ FIX: ctx.log(f"Dịch: đã xuất translated.srt/ass -> {translated_srt} | {translated_ass}")
+
+#### tests/unit/test_render_backend.py L610
+ RAW: "GiÃƒÂ¡ vÃƒÂ ng trong nÃ†Â°Ã¡Â»â€ºc giÃ¡ÂºÂ£m khÃƒÂ´ng phanh",
+ FIX: "Giá vàng trong nước giảm không phanh",
+
+#### tests/unit/test_render_backend.py L869
+ RAW: banner_label="THá»œI TIáº¾T",
+ FIX: banner_label="THỜI TIẾT",
+
+#### pyproject.toml L99
+ RAW: # under scripts/ Ã¢â‚¬â€ none of these ship in the app package or run in CI gates.
+ FIX: # under scripts/ — none of these ship in the app package or run in CI gates.
+

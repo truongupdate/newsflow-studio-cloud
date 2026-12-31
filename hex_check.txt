@@ -1,0 +1,6 @@
+Value: Xóa toàn bộ video trong hàng ếợi? Video nháp, đã xong, bị lỗi và đang chạy đều sẽ bị xóa. Thao tác này không thể hoàn tác.
+
+Repr: 'Xóa toàn bộ video trong hàng ếợi? Video nháp, đã xong, bị lỗi và đang chạy đều sẽ bị xóa. Thao tác này không thể hoàn tác.'
+
+Hex: 58c3b36120746fc3a06e2062e1bb9920766964656f2074726f6e672068c3a06e6720e1babfe1bba3693f20566964656f206e68c3a1702c20c491c3a320786f6e672c2062e1bb8b206ce1bb97692076c3a020c491616e67206368e1baa17920c491e1bb81752073e1babd2062e1bb8b2078c3b3612e205468616f2074c3a163206ec3a079206b68c3b46e67207468e1bb8320686fc3a06e2074c3a1632e
+

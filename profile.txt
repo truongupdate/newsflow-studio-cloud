@@ -1,0 +1,7 @@
+{
+  "enabled": true,
+  "primary_color": "#FF2D55",
+  "subtitle_color": "#FF2D55",
+  "banner_color": "#FF2D55",
+  "channel_name": "Nhịp Tin Việt"
+}

@@ -1,0 +1,26 @@
+{
+  "ffmpeg_path": "ffmpeg",
+  "ffprobe_path": "ffprobe",
+  "output_dir": "C:\\Users\\truon\\Downloads\\CV\\project14_AInews\\outputs",
+  "cache_dir": "C:\\Users\\truon\\Downloads\\CV\\project14_AInews\\app\\storage\\cache",
+  "asr_model": "tiny",
+  "asr_device": "auto",
+  "ui_language": "vi",
+  "autosave_seconds": 60,
+  "tts_provider": "melo",
+  "tts_parallelism": 2,
+  "tts_batch_lines": 1,
+  "tts_reuse_cache": true,
+  "default_dub_path": "C:\\Users\\truon\\Downloads\\CV\\project14_AInews\\app\\storage\\cache\\tts_dub.wav",
+  "translation_provider": "groq",
+  "ai_translation_base_url": "https://api.groq.com/openai/v1",
+  "ai_translation_model": "qwen/qwen3-32b",
+  "ai_translation_glossary": "",
+  "ai_translation_chunk_size": 20,
+  "ai_translation_overlap": 5,
+  "ai_translation_quality_check": true,
+  "ai_translation_timeout": 300,
+  "recent_projects": [
+    "C:\\Users\\truon\\Downloads\\CV\\project14_AInews\\app\\storage\\projects\\test1.reviewphim.json"
+  ]
+}

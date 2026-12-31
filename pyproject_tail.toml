@@ -1,0 +1,50 @@
+﻿plugins = ["pydantic.mypy"]
+
+[[tool.mypy.overrides]]
+module = [
+    "feedparser.*",
+    "trafilatura.*",
+    "newspaper.*",
+    "langdetect.*",
+    "bs4.*",
+    "moviepy.*",
+    "pyqtgraph.*",
+    "apscheduler.*",
+    "google.*",
+    "anthropic.*",
+]
+ignore_missing_imports = true
+
+# The UI layer subclasses and overrides methods from PySide6/pyqtgraph, whose
+# type stubs are incomplete and vary across versions. Relax only the two strict
+# sub-flags that this causes; the rest of strict mode still applies to UI code.
+[[tool.mypy.overrides]]
+module = ["app.ui.*"]
+warn_unused_ignores = false
+disallow_subclassing_any = false
+
+[tool.pytest.ini_options]
+minversion = "8.0"
+testpaths = ["tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+addopts = "--strict-markers -ra"
+markers = [
+    "integration: tests that hit real external services (require credentials)",
+    "slow: long-running tests",`n    "e2e: end-to-end tests with real API interactions",
+]
+
+[tool.coverage.run]
+source = ["app"]
+omit = ["app/ui/assets/*", "*/migrations/*"]
+
+[tool.coverage.report]
+fail_under = 80
+show_missing = true
+exclude_lines = [
+    "pragma: no cover",
+    "if TYPE_CHECKING:",
+    "raise NotImplementedError",
+    "@abstractmethod",
+]
+

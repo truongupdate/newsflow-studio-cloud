@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "project_id": "d9935ab8-0e88-456a-a86e-4928d95bfd87",
+  "name": "Untitled Project",
+  "created_at": "2026-04-23T02:22:10.800188+00:00",
+  "updated_at": "2026-04-23T02:23:47.726775+00:00",
+  "source_video": "",
+  "metadata": null,
+  "subtitles": {
+    "original": {
+      "language": "und",
+      "name": "Original",
+      "segments": [],
+      "style": {}
+    }
+  },
+  "video_transform": {
+    "aspect_preset": "source",
+    "crop": "",
+    "scale_width": null,
+    "scale_height": null,
+    "pad_color": "black",
+    "blur_background": false,
+    "flip_horizontal": false,
+    "watermark_path": "",
+    "watermark_margin": 24,
+    "intro_path": "",
+    "outro_path": "",
+    "zoom_keyframes": []
+  },
+  "audio_mix": {
+    "original_gain": 1.0,
+    "dub_gain": 1.0,
+    "bgm_gain": 0.25,
+    "bgm_path": "",
+    "dub_path": "",
+    "dub_offset_ms": 0,
+    "fade_in_ms": 0,
+    "fade_out_ms": 0,
+    "normalize_loudness": false,
+    "source_separation_provider": ""
+  },
+  "render_config": {
+    "output_path": "",
+    "quality": "preview",
+    "encoder": "libx264",
+    "crf": 23,
+    "preset": "medium",
+    "fps": null,
+    "burn_subtitles": false,
+    "subtitle_path": "",
+    "use_gpu": false,
+    "preview_seconds": 30
+  },
+  "presets": {},
+  "timeline": {
+    "in_ms": 0,
+    "out_ms": null
+  }
+}

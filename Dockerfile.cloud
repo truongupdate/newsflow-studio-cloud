@@ -1,0 +1,45 @@
+FROM python:3.12-slim
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    PORT=7860 \
+    AI_VIDEO_FACTORY_HOME=/app/cloud_state \
+    NGHITTS_ENABLED=1 \
+    NGHITTS_MODE=local \
+    NGHITTS_MODEL_DIR=/app/third_party/nghitts/public/tts-model/vi \
+    CLOUD_TTS_VOICE=nghitts:banmai \
+    CLOUD_INTERVAL_MINUTES=120 \
+    CLOUD_RENDER_CONCURRENCY=2 \
+    AUTO_START_ON_BOOT=1 \
+    TIKTOK_HEADLESS=1 \
+    TIKTOK_BROWSER=chromium \
+    PLAYWRIGHT_BROWSERS_PATH=/app/.playwright
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    ffmpeg \
+    fonts-dejavu-core \
+    fonts-liberation \
+    fonts-noto-core \
+    libglib2.0-0 \
+    libsm6 \
+    libxext6 \
+    libxrender1 \
+    ca-certificates \
+    && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /app
+
+COPY requirements.cloud.txt /app/requirements.cloud.txt
+RUN pip install --no-cache-dir -r /app/requirements.cloud.txt \
+    && python -m playwright install --with-deps chromium \
+    && chmod -R a+rX /app/.playwright
+
+COPY . /app
+
+# Ensure runtime writable dirs exist (Hugging Face Spaces runs as non-root uid 1000)
+RUN mkdir -p /app/cloud_state /app/data /app/logs /app/temp /app/downloads /app/tokens /app/output \
+    && chmod -R 777 /app/cloud_state /app/data /app/logs /app/temp /app/downloads /app/tokens /app/output /app/auto_publish_store.db || true
+
+EXPOSE 7860
+
+CMD ["python", "run_cloud.py"]

@@ -1,0 +1,65 @@
+﻿--- app_newsflow_legacy/ui/pages/settings.py
++++ app_newsflow_legacy/ui/pages/settings.py
+@@ -64,6 +64,8 @@
+     SETTINGS_KEY_AI_9ROUTER_KEY,
+     SETTINGS_KEY_AI_9ROUTER_MODEL,
+     SETTINGS_KEY_AI_GEMINI_KEY,
++    SETTINGS_KEY_AI_GEMINI_KEY_LIST,
++    SETTINGS_KEY_AI_GEMINI_KEY_MODE,
+     SETTINGS_KEY_AI_GEMINI_MODEL,
+     SETTINGS_KEY_AI_OLLAMA_BASE_URL,
+     SETTINGS_KEY_AI_OLLAMA_ENABLED,
+@@ -342,7 +344,19 @@
+         # Gemini: API key (masked, show/hide) + model.
+         self.gemini_key = self._make_secret_field(tr("settings.api_key_placeholder"))
++        self.gemini_key_list = self._make_secret_field("Danh sách API Key (cách nhau dấu phẩy)")
++        self.gemini_key_mode = QComboBox()
++        self.gemini_key_mode.addItems(["random", "round-robin"])
++        
++        gemini_key_layout = QHBoxLayout()
++        gemini_key_layout.setContentsMargins(0, 0, 0, 0)
++        gemini_key_layout.addWidget(self.gemini_key)
++        gemini_key_layout.addWidget(self.gemini_key_list)
++        gemini_key_layout.addWidget(self.gemini_key_mode)
++
+         self._lbl_gemini_key = self._field_label(tr("settings.gemini_key"))
+-        form.addRow(self._lbl_gemini_key, self.gemini_key)
++        form.addRow(self._lbl_gemini_key, gemini_key_layout)
+ 
+         self.gemini_model = QComboBox()
+@@ -865,6 +879,8 @@
+                 SETTINGS_KEY_AI_OPENAI_MODEL, _DEFAULT_OPENAI_MODEL
+             ),
+             SETTINGS_KEY_AI_GEMINI_KEY: await get(SETTINGS_KEY_AI_GEMINI_KEY, ""),
++            SETTINGS_KEY_AI_GEMINI_KEY_LIST: await get(SETTINGS_KEY_AI_GEMINI_KEY_LIST, ""),
++            SETTINGS_KEY_AI_GEMINI_KEY_MODE: await get(SETTINGS_KEY_AI_GEMINI_KEY_MODE, "random"),
+             SETTINGS_KEY_AI_GEMINI_MODEL: await get(
+                 SETTINGS_KEY_AI_GEMINI_MODEL, _DEFAULT_GEMINI_MODEL
+             ),
+@@ -933,6 +949,8 @@
+             str(_get(SETTINGS_KEY_AI_OPENAI_MODEL, self.openai_model.currentText())),
+         )
+         self.gemini_key.setText(str(_get(SETTINGS_KEY_AI_GEMINI_KEY, self.gemini_key.text())))
++        self.gemini_key_list.setText(str(_get(SETTINGS_KEY_AI_GEMINI_KEY_LIST, self.gemini_key_list.text())))
++        self._select_combo_text(self.gemini_key_mode, str(_get(SETTINGS_KEY_AI_GEMINI_KEY_MODE, self.gemini_key_mode.currentText())))
+         self._select_combo_text(
+             self.gemini_model,
+             str(_get(SETTINGS_KEY_AI_GEMINI_MODEL, self.gemini_model.currentText())),
+@@ -1027,6 +1045,8 @@
+             SETTINGS_KEY_AI_OPENAI_KEY: self.openai_key.text().strip(),
+             SETTINGS_KEY_AI_OPENAI_MODEL: self.openai_model.currentText().strip(),
+             SETTINGS_KEY_AI_GEMINI_KEY: self.gemini_key.text().strip(),
++            SETTINGS_KEY_AI_GEMINI_KEY_LIST: self.gemini_key_list.text().strip(),
++            SETTINGS_KEY_AI_GEMINI_KEY_MODE: self.gemini_key_mode.currentText().strip(),
+             SETTINGS_KEY_AI_GEMINI_MODEL: self.gemini_model.currentText().strip(),
+             SETTINGS_KEY_AI_9ROUTER_KEY: self.ai_9router_key.text().strip(),
+             SETTINGS_KEY_AI_9ROUTER_MODEL: self.ai_9router_model.currentText().strip(),
+@@ -1098,6 +1118,8 @@
+         self.openai_key.setEnabled(openai_active)
+         self.openai_model.setEnabled(openai_active)
+         self.gemini_key.setEnabled(gemini_active)
++        self.gemini_key_list.setEnabled(gemini_active)
++        self.gemini_key_mode.setEnabled(gemini_active)
+         self.gemini_model.setEnabled(gemini_active)
+         self.ai_9router_base_url.setEnabled(ai_9router_active)
+         self.ai_9router_key.setEnabled(ai_9router_active)

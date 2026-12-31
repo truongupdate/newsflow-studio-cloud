@@ -1,0 +1,110 @@
+{
+ ".tmp_pytest_node.txt": {
+  "moj": 0,
+  "repl": 2
+ },
+ "BEFORE_AFTER_FIX.md": {
+  "moj": 1,
+  "repl": 0
+ },
+ "FACEBOOK_GUIDE_SUMMARY.txt": {
+  "moj": 6,
+  "repl": 0
+ },
+ "FIX_SUMMARY.md": {
+  "moj": 1,
+  "repl": 0
+ },
+ "test_replace.py": {
+  "moj": 0,
+  "repl": 4
+ },
+ "app\\core\\database.py": {
+  "moj": 3,
+  "repl": 0
+ },
+ "app\\core\\foreign_text_mask.py": {
+  "moj": 1,
+  "repl": 0
+ },
+ "app\\core\\translated_segments.py": {
+  "moj": 1,
+  "repl": 0
+ },
+ "app\\core\\auto_translate\\context.py": {
+  "moj": 1,
+  "repl": 0
+ },
+ "app\\core\\auto_translate\\evaluation.py": {
+  "moj": 2,
+  "repl": 0
+ },
+ "app\\core\\auto_translate\\orchestrator.py": {
+  "moj": 1,
+  "repl": 0
+ },
+ "app\\core\\auto_translate\\stages\\asr.py": {
+  "moj": 2,
+  "repl": 0
+ },
+ "app\\core\\services\\translation_service.py": {
+  "moj": 8,
+  "repl": 0
+ },
+ "app\\core\\services\\tts_provider_system.py": {
+  "moj": 22,
+  "repl": 0
+ },
+ "app\\locales\\en.json": {
+  "moj": 21,
+  "repl": 0
+ },
+ "app\\providers\\madlad_provider.py": {
+  "moj": 1,
+  "repl": 0
+ },
+ "app\\ui\\reup_tab.py": {
+  "moj": 14,
+  "repl": 0
+ },
+ "app\\ui\\youtube_upload_manager.py": {
+  "moj": 0,
+  "repl": 10
+ },
+ "app_newsflow_legacy\\locales\\en.json": {
+  "moj": 22,
+  "repl": 0
+ },
+ "app_newsflow_legacy\\services\\render_service.py": {
+  "moj": 0,
+  "repl": 4
+ },
+ "app_newsflow_legacy\\services\\script_service.py": {
+  "moj": 5,
+  "repl": 0
+ },
+ "modules\\nghitts_adapter.py": {
+  "moj": 1,
+  "repl": 0
+ },
+ "tests\\unit\\test_content_studio_page.py": {
+  "moj": 1,
+  "repl": 0
+ },
+ "tests\\unit\\test_render_backend.py": {
+  "moj": 1,
+  "repl": 0
+ },
+ "tests\\unit\\test_render_service.py": {
+  "moj": 3,
+  "repl": 0
+ },
+ "tests\\unit\\test_script_service.py": {
+  "moj": 2,
+  "repl": 0
+ },
+ "tests\\unit\\test_video_pipeline_service.py": {
+  "moj": 1,
+  "repl": 0
+ }
+}

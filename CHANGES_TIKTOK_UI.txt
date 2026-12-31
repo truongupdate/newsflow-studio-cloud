@@ -1,0 +1,31 @@
+﻿=== CHANGES SUMMARY ===
+
+Modified file: app_newsflow_legacy/ui/pages/tiktok_manager.py
+
+Changes made to TikTok Upload Manager UI:
+
+1. REMOVED: Second toolbar row (action_row_run)
+   - Deleted: action_row_run = QHBoxLayout() 
+   - Deleted: action_row_run.setSpacing(8)
+
+2. REMOVED: Queue control buttons
+   - Deleted: upload_manager_enqueue_button (Tạo hàng đợi / Build Queue)
+   - Deleted: upload_manager_dry_run_button (Chạy thử / Dry Run)  
+   - Deleted: upload_manager_schedule_button (moved from bulk section)
+
+3. MERGED: Toolbar rows
+   - All button groups now in a single row (action_row_import_bulk)
+   - toolbar_group_run (Start/Pause/Stop) moved to first row
+   - toolbar_group_export moved to first row
+   - Removed toolbar_group_queue section entirely
+
+4. CLEANUP: Removed all references
+   - Button text assignments (setText calls)
+   - Button enable/disable logic  
+   - Translation key references
+   - Button name strings
+
+RESULT: 
+- Upload Manager tab now has ONE toolbar row instead of TWO
+- Queue management buttons removed
+- All remaining control buttons aligned in single horizontal row

@@ -1,0 +1,40 @@
+﻿        
+        # Action buttons bar
+        action_bar = QHBoxLayout()
+        action_bar.setSpacing(5)
+        
+        self._new_channel_button = QPushButton(tr("youtube_manager.new_channel"))
+        self._new_channel_button.clicked.connect(self._clear_form_inputs)
+        action_bar.addWidget(self._new_channel_button)
+        
+        self._import_channels_button = QPushButton(tr("youtube_manager.import_channels"))
+        self._import_channels_button.clicked.connect(self._import_channels)
+        action_bar.addWidget(self._import_channels_button)
+        
+        self._save_channel_button = QPushButton(tr("youtube_manager.save_channel"))
+        self._save_channel_button.clicked.connect(self._save_channel_from_form)
+        action_bar.addWidget(self._save_channel_button)
+        
+        self._update_selected_button = QPushButton(tr("youtube_manager.update_selected"))
+        self._update_selected_button.clicked.connect(self._update_selected_channels)
+        action_bar.addWidget(self._update_selected_button)
+        
+        self._delete_selected_button = QPushButton(tr("youtube_manager.delete_selected"))
+        self._delete_selected_button.clicked.connect(self._delete_selected_channels)
+        action_bar.addWidget(self._delete_selected_button)
+        
+        self._verify_button = QPushButton(tr("youtube_manager.verify"))
+        self._verify_button.clicked.connect(self._verify_selected_channels)
+        action_bar.addWidget(self._verify_button)
+        
+        self._toggle_button = QPushButton(tr("youtube_manager.toggle_status"))
+        self._toggle_button.clicked.connect(self._toggle_selected_channels)
+        action_bar.addWidget(self._toggle_button)
+        
+        self._refresh_button = QPushButton(tr("youtube_manager.refresh"))
+        self._refresh_button.clicked.connect(self.refresh_channels_from_owner)
+        action_bar.addWidget(self._refresh_button)
+        
+        action_bar.addStretch()
+        layout.addLayout(action_bar)
+

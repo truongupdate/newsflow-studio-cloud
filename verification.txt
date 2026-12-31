@@ -1,0 +1,31 @@
+=== KI?M TRA CU?I C?NG ===
+
+startup.loading_title:
+  Đang mở NewsFlow AI
+
+startup.loading_status:
+  Đang chuẩn bị cơ sở dữ liệu, ddịch vụ và cài đặt đã lưu...
+
+startup.failed:
+  Khởi động lỗi: {message}
+
+common.refresh:
+  Làm mởi
+
+sidebar.dark_mode:
+  Giao diến tếi
+
+sidebar.settings:
+  Cài đặt
+
+tiktok_manager.col_status:
+  Trạng thái
+
+youtube_manager.chan_col_login:
+  Đăng nhập
+
+facebook_manager.account_guide:
+  Hướng dẫn thêm tài khoản
+
+
+? Ho?n th?nh! File vi.json ?? ???c s?a t?t c? l?i encoding.

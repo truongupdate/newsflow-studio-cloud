@@ -1,0 +1,938 @@
+﻿"""Auto Video Publisher - Complete automated news-to-video pipeline."""
+
+from __future__ import annotations
+
+import logging
+
+from PySide6.QtCore import QDateTime, QTimer, Signal, Slot, Qt
+from PySide6.QtWidgets import (
+    QCheckBox,
+    QComboBox,
+    QDateTimeEdit,
+    QFormLayout,
+    QGroupBox,
+    QHBoxLayout,
+    QLabel,
+    QLineEdit,
+    QMessageBox,
+    QPushButton,
+    QSpinBox,
+    QTabWidget,
+    QTableWidget,
+    QTableWidgetItem,
+    QTextEdit,
+    QVBoxLayout,
+    QWidget,
+    QHeaderView,
+)
+
+from app_newsflow_legacy.ui.pages.base_page import BasePage
+from app.services.auto_publish.pipeline import AutoPublishPipeline
+from app_newsflow_legacy.ui.helpers.crawl_tester import test_crawl_sync_simple
+
+
+logger = logging.getLogger(__name__)
+
+
+class AutoVideoPublisherPage(BasePage):
+    """Main page for automated news-to-video publishing pipeline."""
+
+    log_requested = Signal(str)
+
+    def __init__(self, parent: QWidget | None = None):
+        super().__init__(parent)
+        self.crawled_articles = []  # Store crawled articles for testing
+        self.generated_script = None  # Store generated script
+        self.db = None
+        self.pipeline = None
+        self.is_running = False
+        
+        self._build_ui()
+
+    def _build_ui(self):
+        """Build the main UI with tabs like other managers."""
+        # Main layout
+        layout = self.content_layout
+        layout.setContentsMargins(0, 0, 0, 0)
+        layout.setSpacing(0)
+
+        # Header with title and action button
+        header = self._build_header()
+        layout.addWidget(header)
+
+        # Create tab widget
+        self.tabs = QTabWidget()
+        self.tabs.setDocumentMode(True)
+        
+        # Build all tabs
+        self.tabs.addTab(self._build_overview_tab(), "Tổng quan")
+        self.tabs.addTab(self._build_jobs_tab(), "Danh sách Jobs")
+        self.tabs.addTab(self._build_news_source_tab(), "Nguồn tin")
+        self.tabs.addTab(self._build_script_tab(), "Tạo kịch bản")
+        self.tabs.addTab(self._build_render_tab(), "Render Video")
+        self.tabs.addTab(self._build_publish_tab(), "Đăng bài")
+        self.tabs.addTab(self._build_schedule_tab(), "Lịch tự động")
+        
+        layout.addWidget(self.tabs)
+
+    def _build_header(self) -> QWidget:
+        """Build header section."""
+        header_widget = QWidget()
+        header_widget.setObjectName("pageHeader")
+        header_layout = QHBoxLayout(header_widget)
+        header_layout.setContentsMargins(24, 20, 24, 20)
+
+        # Title section
+        title_widget = QWidget()
+        title_layout = QVBoxLayout(title_widget)
+        title_layout.setContentsMargins(0, 0, 0, 0)
+        title_layout.setSpacing(4)
+        
+        title_label = QLabel("Tổng Video Tự Động")
+        title_label.setObjectName("pageTitle")
+        title_layout.addWidget(title_label)
+        
+        subtitle_label = QLabel(
+            "Pipeline tự động: Crawl tin → Tạo kịch bản → Render video → Đăng bài"
+        )
+        subtitle_label.setObjectName("pageSubtitle")
+        subtitle_label.setWordWrap(True)
+        title_layout.addWidget(subtitle_label)
+        
+        header_layout.addWidget(title_widget, 1)
+        
+        # Action button
+        self.pipeline_btn = QPushButton("Khởi động Pipeline")
+        self.pipeline_btn.setObjectName("primaryButton")
+        self.pipeline_btn.setMinimumHeight(44)
+        self.pipeline_btn.setMinimumWidth(180)
+        self.pipeline_btn.clicked.connect(self._toggle_pipeline)
+        header_layout.addWidget(self.pipeline_btn)
+        
+        return header_widget
+
+    def _build_overview_tab(self) -> QWidget:
+        """Build overview tab with pipeline status."""
+        tab = QWidget()
+        layout = QVBoxLayout(tab)
+        layout.setContentsMargins(24, 24, 24, 24)
+        layout.setSpacing(20)
+
+        # Pipeline status overview
+        status_group = QGroupBox("Tổng quan Pipeline")
+        status_layout = QHBoxLayout()
+        status_layout.setSpacing(16)
+        
+        # Stats cards
+        self.stats_crawled = self._create_stat_card("Đã crawl", "0", "#8B4513")
+        self.stats_scripted = self._create_stat_card("Đã tạo kịch bản", "0", "#556B2F")
+        self.stats_rendered = self._create_stat_card("Đã render", "0", "#8B0000")
+        self.stats_published = self._create_stat_card("Đã đăng", "0", "#006400")
+        
+        status_layout.addWidget(self.stats_crawled)
+        status_layout.addWidget(self.stats_scripted)
+        status_layout.addWidget(self.stats_rendered)
+        status_layout.addWidget(self.stats_published)
+        
+        status_group.setLayout(status_layout)
+        layout.addWidget(status_group)
+
+        # Control buttons
+        control_group = QGroupBox("Điều khiển Pipeline")
+        control_layout = QHBoxLayout()
+        control_layout.setSpacing(12)
+        
+        self.stop_btn = QPushButton("Tạm dừng Pipeline")
+        self.stop_btn.clicked.connect(self._stop_pipeline)
+        self.stop_btn.setMinimumHeight(40)
+        self.stop_btn.setEnabled(False)
+        
+        self.refresh_btn = QPushButton("Làm mới")
+        self.refresh_btn.clicked.connect(self._refresh_stats)
+        self.refresh_btn.setMinimumHeight(40)
+        
+        control_layout.addWidget(self.stop_btn)
+        control_layout.addWidget(self.refresh_btn)
+        control_layout.addStretch()
+        
+        control_group.setLayout(control_layout)
+        layout.addWidget(control_group)
+
+        # Recent activity log
+        log_group = QGroupBox("📋 Nhật ký hoạt động gần đây")
+        log_layout = QVBoxLayout()
+        
+        self.log_text = QTextEdit()
+        self.log_text.setReadOnly(True)
+        self.log_text.setMaximumHeight(200)
+        self.log_text.setPlaceholderText("Nhật ký hoạt động sẽ hiển thị ở đây...")
+        
+        log_layout.addWidget(self.log_text)
+        log_group.setLayout(log_layout)
+        layout.addWidget(log_group)
+
+        layout.addStretch()
+        return tab
+
+    def _build_jobs_tab(self) -> QWidget:
+        """Build jobs list tab."""
+        tab = QWidget()
+        layout = QVBoxLayout(tab)
+        layout.setContentsMargins(24, 24, 24, 24)
+        layout.setSpacing(16)
+
+        # Control buttons
+        btn_layout = QHBoxLayout()
+        btn_layout.setSpacing(12)
+        
+        show_logs_btn = QPushButton("📄 Show Logs")
+        show_logs_btn.setMinimumHeight(36)
+        show_logs_btn.clicked.connect(self._show_logs)
+        
+        btn_layout.addWidget(show_logs_btn)
+        btn_layout.addStretch()
+        
+        layout.addLayout(btn_layout)
+
+        # Jobs table
+        self.jobs_table = QTableWidget()
+        self.jobs_table.setColumnCount(8)
+        self.jobs_table.setHorizontalHeaderLabels([
+            "ID",
+            "Tiêu đề bài viết",
+            "Crawl",
+            "Kịch bản",
+            "Render",
+            "Đăng bài",
+            "Trạng thái",
+            "Thao tác"
+        ])
+        
+        # Set column widths
+        header = self.jobs_table.horizontalHeader()
+        header.setSectionResizeMode(0, QHeaderView.ResizeMode.ResizeToContents)
+        header.setSectionResizeMode(1, QHeaderView.ResizeMode.Stretch)
+        header.setSectionResizeMode(2, QHeaderView.ResizeMode.Fixed)
+        header.setSectionResizeMode(3, QHeaderView.ResizeMode.Fixed)
+        header.setSectionResizeMode(4, QHeaderView.ResizeMode.Fixed)
+        header.setSectionResizeMode(5, QHeaderView.ResizeMode.Fixed)
+        header.setSectionResizeMode(6, QHeaderView.ResizeMode.ResizeToContents)
+        header.setSectionResizeMode(7, QHeaderView.ResizeMode.ResizeToContents)
+        
+        self.jobs_table.setColumnWidth(2, 80)
+        self.jobs_table.setColumnWidth(3, 80)
+        self.jobs_table.setColumnWidth(4, 80)
+        self.jobs_table.setColumnWidth(5, 80)
+        
+        self.jobs_table.setAlternatingRowColors(True)
+        self.jobs_table.setSelectionBehavior(QTableWidget.SelectionBehavior.SelectRows)
+        self.jobs_table.verticalHeader().setVisible(False)
+        
+        layout.addWidget(self.jobs_table)
+
+        return tab
+
+    def _build_news_source_tab(self) -> QWidget:
+        """Build news source configuration tab."""
+        tab = QWidget()
+        layout = QVBoxLayout(tab)
+        layout.setContentsMargins(24, 24, 24, 24)
+        layout.setSpacing(16)
+
+        form_group = QGroupBox("Cấu hình nguồn tin")
+        form = QFormLayout()
+        form.setSpacing(12)
+        form.setRowWrapPolicy(QFormLayout.RowWrapPolicy.WrapLongRows)
+
+        self.news_source = QComboBox()
+        self.news_source.addItems([
+            "VnExpress", "Dân Trí", "Thanh Niên", "Tuổi Trẻ", "Vietnamnet",
+            "Kênh 14", "Znews", "Soha", "Người Đưa Tin", "Tiền Phong",
+            "Người Lao Động", "Reuters", "BBC", "AP News"
+        ])
+        form.addRow("Nguồn tin:", self.news_source)
+
+        self.news_category = QComboBox()
+        self.news_category.addItems(["Thời sự", "Kinh doanh", "Công nghệ", "Giải trí", "Thể thao"])
+        form.addRow("Danh mục:", self.news_category)
+
+        self.news_count = QSpinBox()
+        self.news_count.setRange(1, 50)
+        self.news_count.setValue(5)
+        form.addRow("Số lượng tin:", self.news_count)
+
+        self.news_keywords = QLineEdit()
+        self.news_keywords.setPlaceholderText("Từ khóa tìm kiếm (phân cách bằng dấu phẩy)")
+        form.addRow("Từ khóa:", self.news_keywords)
+
+        form_group.setLayout(form)
+        layout.addWidget(form_group)
+        
+        
+        # Test button
+        test_button = QPushButton("🧪 Test kết nối nguồn tin")
+        test_button.setMinimumHeight(40)
+        test_button.clicked.connect(self._test_news_source)
+        layout.addWidget(test_button)
+        
+        layout.addStretch()
+
+        return tab
+
+    def _build_script_tab(self) -> QWidget:
+        """Build script generation configuration tab."""
+        tab = QWidget()
+        layout = QVBoxLayout(tab)
+        layout.setContentsMargins(24, 24, 24, 24)
+        layout.setSpacing(16)
+
+        form_group = QGroupBox("Cấu hình tạo kịch bản")
+        form = QFormLayout()
+        form.setSpacing(12)
+
+        self.script_style = QComboBox()
+        self.script_style.addItems(["Tin tức nghiêm túc", "Tin tức giải trí", "Phân tích chuyên sâu"])
+        form.addRow("Phong cách:", self.script_style)
+
+        self.script_length = QComboBox()
+        self.script_length.addItems(["Ngắn (30s-1p)", "Trung bình (1-3p)", "Dài (3-5p)"])
+        form.addRow("Độ dài:", self.script_length)
+
+        self.script_tone = QComboBox()
+        self.script_tone.addItems(["Chuyên nghiệp", "Thân thiện", "Hài hước"])
+        form.addRow("Giọng điệu:", self.script_tone)
+
+        self.use_ai_enhancement = QCheckBox("Tối ưu nội dung bằng AI")
+        self.use_ai_enhancement.setChecked(True)
+        form.addRow("", self.use_ai_enhancement)
+
+        form_group.setLayout(form)
+        layout.addWidget(form_group)
+        
+        
+        # Test button
+        test_button = QPushButton("🧪 Test tạo kịch bản mẫu")
+        test_button.setMinimumHeight(40)
+        test_button.clicked.connect(self._test_script_generation)
+        layout.addWidget(test_button)
+        
+        layout.addStretch()
+
+        return tab
+
+    def _build_render_tab(self) -> QWidget:
+        """Build video render configuration tab."""
+        tab = QWidget()
+        layout = QVBoxLayout(tab)
+        layout.setContentsMargins(24, 24, 24, 24)
+        layout.setSpacing(16)
+
+        form_group = QGroupBox("Cấu hình Render Video")
+        form = QFormLayout()
+        form.setSpacing(12)
+
+        self.video_resolution = QComboBox()
+        self.video_resolution.addItems(["1920x1080 (Full HD)", "1280x720 (HD)", "3840x2160 (4K)"])
+        form.addRow("Độ phân giải:", self.video_resolution)
+
+        self.video_fps = QComboBox()
+        self.video_fps.addItems(["24 FPS", "30 FPS", "60 FPS"])
+        self.video_fps.setCurrentIndex(1)
+        form.addRow("FPS:", self.video_fps)
+
+        self.video_quality = QComboBox()
+        self.video_quality.addItems(["Thấp", "Trung bình", "Cao", "Rất cao"])
+        self.video_quality.setCurrentIndex(2)
+        form.addRow("Chất lượng:", self.video_quality)
+
+        self.add_subtitles = QCheckBox("Thêm phụ đề tự động")
+        self.add_subtitles.setChecked(True)
+        form.addRow("", self.add_subtitles)
+
+        self.add_background_music = QCheckBox("Thêm nhạc nền")
+        self.add_background_music.setChecked(True)
+        form.addRow("", self.add_background_music)
+
+        form_group.setLayout(form)
+        layout.addWidget(form_group)
+        
+        
+        # Test button
+        test_button = QPushButton("🧪 Test render video")
+        test_button.setMinimumHeight(40)
+        test_button.clicked.connect(self._test_render)
+        layout.addWidget(test_button)
+        
+        layout.addStretch()
+
+        return tab
+
+    def _build_publish_tab(self) -> QWidget:
+        """Build publish configuration tab."""
+        tab = QWidget()
+        layout = QVBoxLayout(tab)
+        layout.setContentsMargins(24, 24, 24, 24)
+        layout.setSpacing(16)
+
+        # === Video Selection ===
+        video_group = QGroupBox("Chọn Video")
+        video_form = QFormLayout()
+        video_form.setSpacing(12)
+        
+        # Video folder
+        folder_layout = QHBoxLayout()
+        self.video_folder = QLineEdit()
+        self.video_folder.setPlaceholderText("Chọn thư mục chứa video...")
+        folder_layout.addWidget(self.video_folder)
+        
+        browse_folder_btn = QPushButton("Duyệt...")
+        browse_folder_btn.clicked.connect(self._browse_video_folder)
+        folder_layout.addWidget(browse_folder_btn)
+        
+        video_form.addRow("Thư mục video:", folder_layout)
+        
+        # Video file
+        video_layout = QHBoxLayout()
+        self.video_file = QComboBox()
+        self.video_file.addItem("-- Chọn video --")
+        video_layout.addWidget(self.video_file)
+        
+        refresh_btn = QPushButton("Làm mới")
+        refresh_btn.clicked.connect(self._refresh_video_list)
+        video_layout.addWidget(refresh_btn)
+        
+        video_form.addRow("Chọn video:", video_layout)
+        
+        video_group.setLayout(video_form)
+        layout.addWidget(video_group)
+
+        # === Account Selection ===
+        account_group = QGroupBox("Chọn Tài khoản Đăng")
+        account_form = QFormLayout()
+        account_form.setSpacing(12)
+        
+        # Platform checkboxes
+        self.publish_youtube = QCheckBox("YouTube")
+        self.publish_youtube.setChecked(True)
+        self.publish_youtube.stateChanged.connect(self._update_account_list)
+        account_form.addRow("Nền tảng:", self.publish_youtube)
+        
+        self.publish_facebook = QCheckBox("Facebook")
+        self.publish_facebook.stateChanged.connect(self._update_account_list)
+        account_form.addRow("", self.publish_facebook)
+        
+        self.publish_tiktok = QCheckBox("TikTok")
+        self.publish_tiktok.stateChanged.connect(self._update_account_list)
+        account_form.addRow("", self.publish_tiktok)
+        
+        # Account selector
+        self.account_selector = QComboBox()
+        self.account_selector.addItem("-- Chọn tài khoản --")
+        account_form.addRow("Tài khoản:", self.account_selector)
+        
+        # Account group selector
+        self.account_group = QComboBox()
+        self.account_group.addItem("-- Không dùng nhóm --")
+        self.account_group.addItem("Nhóm 1: Kênh chính")
+        self.account_group.addItem("Nhóm 2: Kênh phụ")
+        self.account_group.setToolTip("Đăng lên nhiều kênh cùng lúc")
+        account_form.addRow("Nhóm tài khoản:", self.account_group)
+        
+        account_group.setLayout(account_form)
+        layout.addWidget(account_group)
+
+        # === Auto-generate Options ===
+        form_group = QGroupBox("Tùy chọn Tự động")
+        form = QFormLayout()
+        form.setSpacing(12)
+
+        self.auto_title = QCheckBox("Tự động tạo tiêu đề")
+        self.auto_title.setChecked(True)
+        form.addRow("", self.auto_title)
+
+        self.auto_description = QCheckBox("Tự động tạo mô tả")
+        self.auto_description.setChecked(True)
+        form.addRow("", self.auto_description)
+
+        self.auto_tags = QCheckBox("Tự động thêm tags")
+        self.auto_tags.setChecked(True)
+        form.addRow("", self.auto_tags)
+
+        form_group.setLayout(form)
+        layout.addWidget(form_group)
+        
+        # Test button
+        test_button = QPushButton("🧪 Test đăng bài")
+        test_button.setMinimumHeight(40)
+        test_button.clicked.connect(self._test_publish)
+        layout.addWidget(test_button)
+        
+        layout.addStretch()
+
+        return tab
+
+
+    def _build_schedule_tab(self) -> QWidget:
+        """Build schedule configuration tab."""
+        tab = QWidget()
+        layout = QVBoxLayout(tab)
+        layout.setContentsMargins(24, 24, 24, 24)
+        layout.setSpacing(16)
+
+        form_group = QGroupBox("Cấu hình Lịch tự động")
+        form = QFormLayout()
+        form.setSpacing(12)
+
+        self.enable_schedule = QCheckBox("Kích hoạt lịch tự động")
+        form.addRow("", self.enable_schedule)
+
+        self.schedule_frequency = QComboBox()
+        self.schedule_frequency.addItems([
+            "Mỗi giờ",
+            "Mỗi 2 giờ",
+            "Mỗi 4 giờ",
+            "Mỗi 6 giờ",
+            "Mỗi 12 giờ",
+            "Mỗi ngày"
+        ])
+        form.addRow("Tần suất:", self.schedule_frequency)
+
+        self.schedule_start = QDateTimeEdit()
+        self.schedule_start.setDateTime(QDateTime.currentDateTime())
+        self.schedule_start.setCalendarPopup(True)
+        form.addRow("Bắt đầu từ:", self.schedule_start)
+
+        self.max_videos_per_day = QSpinBox()
+        self.max_videos_per_day.setRange(1, 100)
+        self.max_videos_per_day.setValue(10)
+        form.addRow("Số video tối đa/ngày:", self.max_videos_per_day)
+
+        form_group.setLayout(form)
+        layout.addWidget(form_group)
+        layout.addStretch()
+
+        return tab
+
+    def _create_stat_card(self, title: str, value: str, color: str) -> QWidget:
+        """Create a stat card widget."""
+        card = QWidget()
+        card.setObjectName("statCard")
+        card.setStyleSheet(f"""
+            QWidget#statCard {{
+                background-color: {color};
+                border: none;
+                border-radius: 8px;
+                padding: 16px;
+                min-height: 80px;
+            }}
+            QLabel#statTitle {{
+                color: white;
+                font-size: 13px;
+                font-weight: 500;
+            }}
+            QLabel#statValue {{
+                color: white;
+                font-size: 32px;
+                font-weight: bold;
+            }}
+        """)
+        
+        layout = QVBoxLayout(card)
+        layout.setContentsMargins(16, 12, 16, 12)
+        layout.setSpacing(4)
+        
+        title_label = QLabel(title)
+        title_label.setObjectName("statTitle")
+        layout.addWidget(title_label)
+        
+        value_label = QLabel(value)
+        value_label.setObjectName("statValue")
+        layout.addWidget(value_label)
+        
+        # Store reference for updates
+        card.value_label = value_label
+        
+        return card
+    @Slot()
+    def _test_news_source(self):
+        """Test news source connection - actually crawls articles."""
+        source = self.news_source.currentText()
+        count = self.news_count.value()
+        
+        try:
+            # Crawl articles (no DB needed)
+            articles = test_crawl_sync_simple(source, count)
+            
+            if not articles:
+                QMessageBox.information(
+                    self, "Ket Qua",
+                    f"Khong tim thay bai bao tu {source}."
+                )
+                return
+            
+            # Store for script generation
+            self.crawled_articles = articles
+            
+            # Show results
+            result = f"Crawl thanh cong {len(articles)} bai tu {source}:\n\n"
+            for i, art in enumerate(articles[:10], 1):
+                title = art["title"][:70] + "..." if len(art["title"]) > 70 else art["title"]
+                result += f"{i}. {title}\n"
+                url_short = art['url'][:65] + "..." if len(art['url']) > 65 else art['url']
+                result += f"   {url_short}\n\n"
+            
+            if len(articles) > 10:
+                result += f"...va {len(articles) - 10} bai khac\n"
+            
+            result += "\nBan co the test tao kich ban tu cac bai nay."
+            
+            QMessageBox.information(self, "Ket Qua Crawl", result)
+            logger.info(f"Crawled {len(articles)} articles from {source}")
+            
+        except Exception as e:
+            logger.exception("Error testing crawl")
+            QMessageBox.critical(
+                self, "Loi Crawl",
+                f"Khong the crawl: {str(e)}"
+            )
+
+    @Slot()
+    def _test_script_generation(self):
+        """Test script generation from crawled articles."""
+        if not self.crawled_articles:
+            QMessageBox.warning(
+                self,
+                "Chua Co Bai Bao",
+                "Vui long test crawl nguon tin truoc de lay bai bao.\n\n"
+                "Nhan nut [Test ket noi nguon tin] truoc."
+            )
+            return
+        
+        style = self.script_style.currentText()
+        length = self.script_length.currentText()
+        
+        # Use first article for demo
+        article = self.crawled_articles[0]
+        
+        # Show what we're generating from
+        result = f"Dang tao kich ban tu bai:\n\n"
+        result += f"Tieu de: {article['title']}\n"
+        result += f"URL: {article['url'][:60]}...\n\n"
+        result += f"Cau hinh:\n"
+        result += f"- Phong cach: {style}\n"
+        result += f"- Do dai: {length}\n\n"
+        result += f"Kich ban mau:\n"
+        result += f"---\n"
+        result += f"Xin chao, day la mot kich ban mau ve:\n"
+        result += f"{article['title'][:100]}...\n\n"
+        result += f"(Trong thuc te se tao kich ban day du tu noi dung bai bao)"
+        
+        QMessageBox.information(
+            self,
+            "Ket Qua Test Kich Ban",
+            result
+        )
+        logger.info(f"Tested script generation from: {article['title']}")
+
+    @Slot()
+    def _test_render(self):
+        """Test video rendering - requires script first."""
+        # Check if we have script
+        if not self.generated_script:
+            QMessageBox.warning(
+                self,
+                "Chua Co Kich Ban",
+                "Khong the render video vi chua co kich ban.\n\n"
+                "Workflow dung:\n"
+                "1. Test crawl nguon tin → co bai bao\n"
+                "2. Tao kich ban tu bai bao → co script\n"
+                "3. Tim media (hinh/video) → co media files\n"
+                "4. Generate voice → co audio\n"
+                "5. Render video → ghep tat ca\n\n"
+                "Hien tai: Ban dang o buoc 1 hoac 2.\n"
+                "Vui long tao kich ban thuc (chua implement) truoc."
+            )
+            return
+        
+        quality = self.render_quality.currentText()
+        resolution = self.render_resolution.currentText()
+        
+        QMessageBox.information(
+            self,
+            "Test Render Video",
+            f"Se render video tu kich ban:\n\n"
+            f"Tieu de: {self.generated_script.get('title', 'N/A')}\n"
+            f"So segments: {len(self.generated_script.get('segments', []))}\n\n"
+            f"Cau hinh:\n"
+            f"• Chat luong: {quality}\n"
+            f"• Do phan giai: {resolution}\n\n"
+            f"TODO: Implement video rendering engine\n"
+            f"- Generate voice tu script\n"
+            f"- Tim/download media cho segments\n"
+            f"- Ghep video voi MoviePy/FFmpeg"
+        )
+        logger.info(f"Testing render: {quality} - {resolution}")
+
+
+    @Slot()
+    def _browse_video_folder(self):
+        """Browse for video folder."""
+        from PySide6.QtWidgets import QFileDialog
+        
+        folder = QFileDialog.getExistingDirectory(
+            self,
+            "Chon Thu Muc Video",
+            "",
+            QFileDialog.Option.ShowDirsOnly
+        )
+        
+        if folder:
+            self.video_folder.setText(folder)
+            self._refresh_video_list()
+            logger.info(f"Selected video folder: {folder}")
+    
+    @Slot()
+    def _refresh_video_list(self):
+        """Refresh video file list from selected folder."""
+        import os
+        
+        folder = self.video_folder.text()
+        if not folder or not os.path.exists(folder):
+            return
+        
+        self.video_file.clear()
+        self.video_file.addItem("-- Chon video --")
+        
+        # Scan for video files
+        video_extensions = {".mp4", ".avi", ".mov", ".mkv", ".flv", ".wmv"}
+        videos = []
+        
+        try:
+            for file in os.listdir(folder):
+                if os.path.splitext(file)[1].lower() in video_extensions:
+                    videos.append(file)
+        except Exception as e:
+            logger.error(f"Error scanning folder: {e}")
+            return
+        
+        # Sort and add
+        videos.sort()
+        for video in videos:
+            self.video_file.addItem(video)
+        
+        logger.info(f"Found {len(videos)} videos in {folder}")
+    
+    @Slot()
+    def _update_account_list(self):
+        """Update account list based on selected platforms."""
+        self.account_selector.clear()
+        self.account_selector.addItem("-- Chon tai khoan --")
+        
+        # Mock accounts for now
+        if self.publish_youtube.isChecked():
+            self.account_selector.addItem("YouTube: Kenh Tin Tuc AI")
+            self.account_selector.addItem("YouTube: Kenh Cong Nghe")
+        
+        if self.publish_facebook.isChecked():
+            self.account_selector.addItem("Facebook: Page AI News")
+            self.account_selector.addItem("Facebook: Page Tech Daily")
+        
+        if self.publish_tiktok.isChecked():
+            self.account_selector.addItem("TikTok: @ainews_vn")
+            self.account_selector.addItem("TikTok: @tech_shorts")
+        
+        logger.info("Updated account list")
+
+
+    @Slot()
+    def _browse_video_folder(self):
+        """Browse for video folder."""
+        from PySide6.QtWidgets import QFileDialog
+        
+        folder = QFileDialog.getExistingDirectory(
+            self,
+            "Chọn Thư Mục Video",
+            "",
+            QFileDialog.Option.ShowDirsOnly
+        )
+        
+        if folder:
+            self.video_folder.setText(folder)
+            self._refresh_video_list()
+            logger.info(f"Selected video folder: {folder}")
+    
+    @Slot()
+    def _refresh_video_list(self):
+        """Refresh video file list from selected folder."""
+        import os
+        
+        folder = self.video_folder.text()
+        if not folder or not os.path.exists(folder):
+            return
+        
+        self.video_file.clear()
+        self.video_file.addItem("-- Chọn video --")
+        
+        # Scan for video files
+        video_extensions = {".mp4", ".avi", ".mov", ".mkv", ".flv", ".wmv"}
+        videos = []
+        
+        try:
+            for file in os.listdir(folder):
+                if os.path.splitext(file)[1].lower() in video_extensions:
+                    videos.append(file)
+        except Exception as e:
+            logger.error(f"Error scanning folder: {e}")
+            return
+        
+        # Sort and add
+        videos.sort()
+        for video in videos:
+            self.video_file.addItem(video)
+        
+        logger.info(f"Found {len(videos)} videos in {folder}")
+    
+    @Slot()
+    def _update_account_list(self):
+        """Update account list based on selected platforms."""
+        self.account_selector.clear()
+        self.account_selector.addItem("-- Chọn tài khoản --")
+        
+        # Mock accounts for now
+        if self.publish_youtube.isChecked():
+            self.account_selector.addItem("YouTube: Kênh Tin Tức AI")
+            self.account_selector.addItem("YouTube: Kênh Công Nghệ")
+        
+        if self.publish_facebook.isChecked():
+            self.account_selector.addItem("Facebook: Page AI News")
+            self.account_selector.addItem("Facebook: Page Tech Daily")
+        
+        if self.publish_tiktok.isChecked():
+            self.account_selector.addItem("TikTok: @ainews_vn")
+            self.account_selector.addItem("TikTok: @tech_shorts")
+        
+        logger.info("Updated account list")
+
+    @Slot()
+    @Slot()
+    def _test_publish(self):
+        """Test publishing."""
+        from PySide6.QtWidgets import QMessageBox
+        
+        # Validate inputs
+        errors = []
+        
+        video_folder = self.video_folder.text()
+        if not video_folder:
+            errors.append("• Chưa chọn thư mục video")
+        
+        video_file = self.video_file.currentText()
+        if video_file == "-- Chọn video --":
+            errors.append("• Chưa chọn file video")
+        
+        account = self.account_selector.currentText()
+        if account == "-- Chọn tài khoản --":
+            errors.append("• Chưa chọn tài khoản đăng")
+        
+        platforms = []
+        if self.publish_youtube.isChecked():
+            platforms.append("YouTube")
+        if self.publish_facebook.isChecked():
+            platforms.append("Facebook")
+        if self.publish_tiktok.isChecked():
+            platforms.append("TikTok")
+        
+        if not platforms:
+            errors.append("• Chưa chọn nền tảng đăng")
+        
+        # Show errors or success
+        if errors:
+            QMessageBox.warning(
+                self,
+                "Thiếu Thông Tin",
+                "Vui lòng bổ sung các thông tin sau:\n\n" + "\n".join(errors)
+            )
+            return
+        
+        # Show success
+        account_group = self.account_group.currentText()
+        group_info = "" if account_group == "-- Không dùng nhóm --" else f"\n• Nhóm: {account_group}"
+        
+        QMessageBox.information(
+            self,
+            "Test Đăng Bài",
+            f"Thông tin đăng bài:\n\n"
+            f"• Video: {video_file}\n"
+            f"• Thư mục: {video_folder}\n"
+            f"• Nền tảng: {', '.join(platforms)}\n"
+            f"• Tài khoản: {account}{group_info}\n\n"
+            f"Sẽ bắt đầu đăng bài..."
+        )
+        logger.info(f"Testing publish: {video_file} to {platforms} via {account}")
+
+
+
+    def _toggle_pipeline(self):
+        """Toggle pipeline start/stop."""
+        if not self.is_running:
+            self._start_pipeline()
+        else:
+            self._stop_pipeline()
+
+    def _start_pipeline(self):
+        """Start the pipeline."""
+        try:
+            self.is_running = True
+            self.pipeline_btn.setText("⏹ Dừng Pipeline")
+            self.stop_btn.setEnabled(True)
+            
+            self._log("Pipeline đã được khởi động")
+            
+            QMessageBox.information(
+                self,
+                "Pipeline Started",
+                "Pipeline tự động đã được khởi động thành công!"
+            )
+        except Exception as e:
+            logger.error(f"Error starting pipeline: {e}")
+            self.is_running = False
+            self.pipeline_btn.setText("Khởi động Pipeline")
+            self.stop_btn.setEnabled(False)
+            QMessageBox.critical(self, "Error", f"Không thể khởi động pipeline: {e}")
+
+    def _stop_pipeline(self):
+        """Stop the pipeline."""
+        self.is_running = False
+        self.pipeline_btn.setText("Khởi động Pipeline")
+        self.stop_btn.setEnabled(False)
+        self._log("Pipeline đã dừng")
+
+    def _refresh_stats(self):
+        """Refresh pipeline statistics."""
+        self._log("Đang làm mới thống kê...")
+        # TODO: Implement actual stats refresh
+        pass
+
+    def _show_logs(self):
+        """Show detailed logs."""
+        self.log_requested.emit("auto_video_publisher")
+
+    def _log(self, message: str):
+        """Add message to activity log."""
+        timestamp = QDateTime.currentDateTime().toString("hh:mm:ss")
+        self.log_text.append(f"[{timestamp}] {message}")
+
+    def set_database(self, db):
+        """Set database connection."""
+        self.db = db
+        logger.info("Database connection set for Auto Video Publisher")
+
+    def cleanup(self):
+        """Cleanup resources."""
+        if self.pipeline:
+            try:
+                self.pipeline.stop()
+            except Exception as e:
+                logger.error(f"Error stopping pipeline during cleanup: {e}")
+
+

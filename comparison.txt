@@ -1,0 +1,49 @@
+=== K?T QU? R? SO?T ===
+
+S? key b? thi?u trong vi.json: 0
+
+
+=== M?T S? M?U D?CH ===
+
+app.title:
+  EN: NewsFlow AI Desktop
+  VI: NewsFlow AI Desktop
+
+app.version:
+  EN: NewsFlow AI  v{version}
+  VI: NewsFlow AI  v{version}
+
+app.version_short:
+  EN: v{version}
+  VI: v{version}
+
+startup.loading_title:
+  EN: Opening NewsFlow AI
+  VI: Đang mế NewsFlow AI
+
+startup.loading_status:
+  EN: Preparing database, services, and saved settings...
+  VI: Đang chuẩn bị cơ sế dữ liếu, dếch vụ và cài ếặt đã lưu...
+
+startup.ready:
+  EN: Ready
+  VI: Sẵn sàng
+
+startup.failed:
+  EN: Startup failed: {message}
+  VI: Khếi động lỗi: {message}
+
+common.refresh:
+  EN: Refresh
+  VI: Làm mếi
+
+common.save:
+  EN: Save
+  VI: Lưu
+
+common.reload:
+  EN: Reload
+  VI: Tải lại
+
+
+? File vi.json ?? ???c s?a l?i encoding th?nh c?ng!

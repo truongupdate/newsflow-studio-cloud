@@ -1,0 +1,52 @@
+C?n 50 tr??ng c? d?u ?
+
+tiktok_manager.confirm_save_detail_message: Bạn có mu�n lưu thay ��i không?
+youtube_manager.chan_col_login: ??ng nh?p
+youtube_manager.chan_col_daily_limit: H?n m?c/ng?y
+youtube_manager.chan_col_last_post: ??ng cu?i
+facebook_manager.account_guide: H??ng d?n th?m t?i kho?n
+facebook_manager.col_select: Ch?n
+facebook_manager.col_type: Lo?i
+facebook_manager.col_file_message: T?p/N?i dung
+facebook_manager.col_duration: Th?i l??ng
+facebook_manager.col_size: K?ch th??c
+facebook_manager.col_status: Tr?ng th?i
+facebook_manager.col_assigned_page: Trang ???c g?n
+facebook_manager.col_message: N?i dung
+facebook_manager.col_schedule: L?ch ??ng
+facebook_manager.col_action: Thao t?c
+facebook_manager.acc_col_select: Ch?n
+facebook_manager.acc_col_account_name: T?n t?i kho?n
+facebook_manager.acc_col_daily_limit: H?n m?c/ng?y
+facebook_manager.acc_col_posted_today: ?? ??ng h?m nay
+facebook_manager.acc_col_last_post: ??ng cu?i
+facebook_manager.acc_col_status: Tr?ng th?i
+facebook_manager.acc_col_action: Thao t?c
+facebook_manager.account_guide_title: H??ng d?n Kết nối trang Facebook
+facebook_manager.copy_guide: Sao ch?p h??ng d?n
+facebook_manager.close_guide: ??ng
+facebook_manager.group_dialog_title: Qu?n l? nh?m t?i kho?n
+facebook_manager.group_name: T?n nh?m
+facebook_manager.group_accounts: T?i kho?n trong nh?m
+facebook_manager.group_add: Th?m nh?m
+facebook_manager.group_edit: S?a nh?m
+facebook_manager.group_delete: X?a nh?m
+facebook_manager.group_assign: G?n v?o nh?m
+facebook_manager.group_unassign: B? kh?i nh?m
+facebook_manager.group_filter_all: T?t c? nh?m
+facebook_manager.group_filter_ungrouped: Ch?a c? nh?m
+facebook_manager.group_column: Nh?m
+facebook_manager.group_name_placeholder: Nh?p t?n nh?m...
+facebook_manager.group_select_accounts: Ch?n t?i kho?n ?? th?m v?o nh?m
+facebook_manager.group_created: ?? t?o nh?m: {name}
+facebook_manager.group_updated: ?? c?p nh?t nh?m: {name}
+facebook_manager.group_deleted: ?? x?a nh?m: {name}
+facebook_manager.show_guide: H??ng d?n th?m trang
+facebook_manager.col_posted_url: URL ?? ??ng
+facebook_manager.copy_guide_success: ?? sao ch?p h??ng d?n v?o clipboard!
+news_feed.clear_confirm: Xóa toàn b� tin �ã lưu? Thao tác này không th� hoàn tác. Bạn có th� cào lại theo lựa chọn ngu�n hi�n tại sau �ó.
+video_studio.delete_drafts_confirm: Xóa tất cả video nháp �ang chờ? Video �ã render, b� l�i và �ang chạy sẽ �ược giữ lại.
+video_studio.delete_all_confirm: Xóa toàn b� video trong hàng �ợi? Video nháp, �ã xong, b� l�i và �ang chạy �ều sẽ b� xóa. Thao tác này không th� hoàn tác.
+video_studio.render_concurrency_prompt: Render bao nhiêu video cùng lúc?
+video_studio.delete_video_confirm: Xóa video �ã chọn? Hành ��ng này không th� hoàn tác.
+video_studio.delete_video_confirm_many: Xóa {count} video �ã chọn? Hành ��ng này không th� hoàn tác.

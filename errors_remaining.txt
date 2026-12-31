@@ -1,0 +1,32 @@
+T?m th?y 50 tr??ng c?n l?i
+
+tiktok_manager.confirm_save_detail_message: Bạn có mu�n lưu thay ��i không?
+youtube_manager.chan_col_login: ??ng nh?p
+youtube_manager.chan_col_daily_limit: H?n m?c/ng?y
+youtube_manager.chan_col_last_post: ??ng cu?i
+facebook_manager.account_guide: H??ng d?n th?m t?i kho?n
+facebook_manager.col_select: Ch?n
+facebook_manager.col_type: Lo?i
+facebook_manager.col_file_message: T?p/N?i dung
+facebook_manager.col_duration: Th?i l??ng
+facebook_manager.col_size: K?ch th??c
+facebook_manager.col_status: Tr?ng th?i
+facebook_manager.col_assigned_page: Trang ???c g?n
+facebook_manager.col_message: N?i dung
+facebook_manager.col_schedule: L?ch ??ng
+facebook_manager.col_action: Thao t?c
+facebook_manager.acc_col_select: Ch?n
+facebook_manager.acc_col_account_name: T?n t?i kho?n
+facebook_manager.acc_col_daily_limit: H?n m?c/ng?y
+facebook_manager.acc_col_posted_today: ?? ??ng h?m nay
+facebook_manager.acc_col_last_post: ??ng cu?i
+facebook_manager.acc_col_status: Tr?ng th?i
+facebook_manager.acc_col_action: Thao t?c
+facebook_manager.account_guide_title: H??ng d?n Kết nối trang Facebook
+facebook_manager.copy_guide: Sao ch?p h??ng d?n
+facebook_manager.close_guide: ??ng
+facebook_manager.group_dialog_title: Qu?n l? nh?m t?i kho?n
+facebook_manager.group_name: T?n nh?m
+facebook_manager.group_accounts: T?i kho?n trong nh?m
+facebook_manager.group_add: Th?m nh?m
+facebook_manager.group_edit: S?a nh?m

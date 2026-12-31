@@ -1,0 +1,234 @@
+{
+ ".tmp_pytest_node.txt": [
+  1
+ ],
+ "BEFORE_AFTER_FIX.md": [
+  70
+ ],
+ "FACEBOOK_GUIDE_SUMMARY.txt": [
+  5,
+  7,
+  11,
+  46,
+  173,
+  188
+ ],
+ "FACEBOOK_GUIDE_UI_FLOW.txt": [
+  23
+ ],
+ "FIX_SUMMARY.md": [
+  1
+ ],
+ "HUONG_DAN_SU_DUNG.md": [
+  91,
+  93,
+  95,
+  96
+ ],
+ "REFACTOR_SUMMARY.md": [
+  24
+ ],
+ "test_replace.py": [
+  1,
+  8,
+  10
+ ],
+ "app\\core\\foreign_text_mask.py": [
+  106,
+  185,
+  241,
+  244
+ ],
+ "app\\core\\translated_segments.py": [
+  320
+ ],
+ "app\\core\\video_text_processing_pipeline.py": [
+  221
+ ],
+ "app\\core\\auto_translate\\evaluation.py": [
+  285,
+  322,
+  328,
+  332
+ ],
+ "app\\core\\auto_translate\\models.py": [
+  124,
+  128,
+  129
+ ],
+ "app\\core\\auto_translate\\orchestrator.py": [
+  107,
+  154,
+  205
+ ],
+ "app\\core\\auto_translate\\stages\\asr.py": [
+  107,
+  235,
+  298
+ ],
+ "app\\core\\auto_translate\\stages\\render.py": [
+  334,
+  391
+ ],
+ "app\\core\\services\\translation_service.py": [
+  260,
+  265,
+  274,
+  279,
+  300,
+  309,
+  327,
+  331,
+  337,
+  349,
+  370,
+  392,
+  418,
+  447,
+  545,
+  566,
+  619,
+  623,
+  823,
+  980,
+  1014,
+  1028,
+  1033,
+  1044,
+  1062,
+  1065,
+  1068,
+  1089,
+  1113,
+  1120,
+  1263,
+  1267
+ ],
+ "app\\core\\services\\tts_provider_system.py": [
+  115,
+  137,
+  195,
+  198,
+  226,
+  234,
+  236,
+  423,
+  466,
+  499,
+  575,
+  582,
+  592,
+  619,
+  623,
+  646,
+  687,
+  829,
+  1017,
+  1282,
+  1287,
+  1310
+ ],
+ "app\\locales\\vi.json": [
+  414,
+  719
+ ],
+ "app\\providers\\madlad_provider.py": [
+  265
+ ],
+ "app\\providers\\translation_base.py": [
+  582
+ ],
+ "app\\tests\\test_sidebar_widget.py": [
+  24
+ ],
+ "app\\ui\\add_subtitle_tab.py": [
+  811,
+  812,
+  1159,
+  1160
+ ],
+ "app\\ui\\facebook_upload_manager.py": [
+  194
+ ],
+ "app\\ui\\recap_tab.py": [
+  298,
+  394,
+  512
+ ],
+ "app\\ui\\render_tab.py": [
+  163
+ ],
+ "app\\ui\\reup_tab.py": [
+  241,
+  434,
+  2324,
+  2563,
+  2867,
+  2932
+ ],
+ "app\\ui\\youtube_upload_manager.py": [
+  356,
+  468,
+  486
+ ],
+ "app\\ui\\widgets\\sidebar.py": [
+  14
+ ],
+ "app\\ui\\windows\\main_window.py": [
+  929,
+  930,
+  931,
+  941,
+  949
+ ],
+ "app_newsflow_legacy\\locales\\vi.json": [
+  414,
+  667
+ ],
+ "app_newsflow_legacy\\services\\render_service.py": [
+  419,
+  469,
+  479,
+  489
+ ],
+ "app_newsflow_legacy\\ui\\dialogs\\auto_publish_settings_dialog.py": [
+  1120
+ ],
+ "docs\\hardcoded_vn_full.json": [
+  1590,
+  1606,
+  1878,
+  1894,
+  9134,
+  9270,
+  9390,
+  10862,
+  15646,
+  16270,
+  17102,
+  17110,
+  17118,
+  18590,
+  18598,
+  19230
+ ],
+ "docs\\HUONG_DAN_FACEBOOK_CHI_TIET.md": [
+  131
+ ],
+ "modules\\nghitts_adapter.py": [
+  682
+ ],
+ "scripts\\scan_hardcoded_vn.py": [
+  21
+ ],
+ "tests\\unit\\test_render_service.py": [
+  438,
+  989
+ ],
+ "tests\\unit\\test_script_service.py": [
+  196
+ ],
+ "tests\\unit\\test_video_pipeline_service.py": [
+  86
+ ]
+}

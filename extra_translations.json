@@ -1,0 +1,9 @@
+﻿{
+    "youtube_manager.error": "Lỗi",
+    "youtube_manager.success": "Thành công",
+    "youtube_manager.confirm": "Xác nhận",
+    "youtube_manager.channel_id_name_required": "Vui lòng nhập ID kênh và tên kênh",
+    "youtube_manager.no_channels_selected": "Vui lòng chọn ít nhất một kênh",
+    "youtube_manager.no_updates_specified": "Vui lòng nhập dữ liệu cần cập nhật",
+    "youtube_manager.confirm_delete": "Bạn có chắc muốn xóa {} kênh đã chọn?"
+}

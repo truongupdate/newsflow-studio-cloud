@@ -1,0 +1,31 @@
+10 prompt toi uu tiep theo cho ReviewPhim Studio
+
+1. Toi uu hieu nang import video
+Hay kiem tra toan bo luong import video trong ReviewPhim Studio. Toi uu viec goi ffprobe, doc metadata, tao preview va cap nhat UI de khong lam treo giao dien voi video dai. Giu nguyen kien truc hien co, them test cho cac case video hop le, file khong ton tai va metadata thieu truong.
+
+2. Cai thien hang doi render
+Hay review va nang cap hang doi render de ho tro tam dung, tiep tuc, huy tac vu, log tien trinh ro rang va xu ly loi ffmpeg co thong diep de hieu. Dam bao UI khong bi block, khong mat du lieu du an va co unit test cho thu tu job, huy job va job loi.
+
+3. Toi uu dich phu de bang AI
+Hay toi uu KRouterAiTranslationService de giam loi mat dong, sai index va ban dich qua dai. Bo sung prompt chat chat hon, validation do dai phu de, retry theo tung chunk loi va log day du usage/cost neu API tra ve. Giu cache hoat dong on dinh va them test cho JSON sai, thieu dong, trung index.
+
+4. Nang cap editor phu de
+Hay cai thien bang sua phu de de thao tac nhanh hon: tim kiem, loc dong chua dich, loc dong qua dai, copy ban dich sang noi dung goc, undo/redo co gioi han va canh bao khi dong vuot thoi luong hien thi. Giu UI gon, uu tien phim tat va them test logic cho tach/gop/dich chuyen dong.
+
+5. Kiem tra chat luong TTS
+Hay toi uu pipeline TTS de phat hien dong qua dai so voi timecode, am thanh bi thieu, file cache loi va giong doc khong kha dung. Them buoc normalize am luong, bao cao dong can sua va test cho cache hit, cache miss, loi provider va ghep audio theo timeline.
+
+6. Cai thien preset xuat video
+Hay them he thong preset render ro rang cho YouTube 16:9, Shorts/TikTok 9:16, Facebook 1:1 va ban preview nhanh. Moi preset can set aspect ratio, CRF, encoder, subtitle style va audio mix hop ly. Dam bao nguoi dung co the luu/tai preset rieng, preset duoc serialize vao project JSON va co test.
+
+7. Toi uu ffmpeg command builder
+Hay review ffmpeg_builder.py de don gian hoa filter graph, tranh filter thua va bao dam escape path/text an toan tren Windows. Them test snapshot cho cac cau hinh: crop, scale, blur background, watermark, hard subtitle, mix nhac nen va GPU encoder.
+
+8. Cai thien autosave va phuc hoi du an
+Hay them co che autosave thong minh de khong ghi file qua nhieu, co ban backup gan nhat va phuc hoi khi app crash. Khi mo app, neu co ban autosave moi hon project chinh, hien lua chon khoi phuc. Them test cho ghi doc JSON, backup hong va du an co du lieu lon.
+
+9. Nang cap quan sat loi va log
+Hay chuan hoa log theo tung pipeline step voi ma loi, thoi gian chay, input/output path va huong khac phuc ngan gon cho nguoi dung. Log ky thuat ghi vao file, thong bao UI chi hien noi dung can hanh dong. Them test cho viec format loi AppError, ProviderError va ValidationError.
+
+10. Toi uu trai nghiem auto pipeline
+Hay review AutoPipelineService va UI dieu khien tu dong de nguoi dung chay tron luong: import, ASR, dich, TTS, mix audio va render. Bo sung resume tu step bi loi, bo qua step da co cache, uoc tinh thoi gian con lai va bao cao tom tat sau khi xong. Them test cho che do chi tao phu de, chi dich, chi long tieng va xuat video hoan chinh.

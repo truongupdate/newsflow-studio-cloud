@@ -1,0 +1,26 @@
+#### modules/nghitts_adapter.py
+  L682: suspicious_tokens = ("Ã", "Â", "Ä‘", "Äƒ", "Æ°")
+
+#### app/core/auto_translate/text_utils.py
+
+#### app/tests/test_foreign_text_mask.py
+  L25: assert _is_foreign_text("Isaac Newton, Albert Einstein", "Tiáº¿ng Viểt") is True
+
+#### app/providers/tts_edge.py
+  L50: raise ValueError("Khong co noi dung hop le de tao voice. KhÃ´ng có nứi dung")
+
+#### app/tests/test_auto_translate_stages.py
+  L624: SubtitleLine(line.index, line.start_ms, line.end_ms, line.text, f"Đã dá»‹ch: {line.text}")
+  L654: assert data["segments"][0]["translated_text"].startswith("Đã dá»‹ch")
+  L681: return f"Ã„ÂÃƒÂ£ dáÂ»â€¹ch fallback: {text}"
+  L706: assert data["segments"][0]["translated_text"].startswith("Ã„ÂÃƒÂ£ dáÂ»â€¹ch fallback")
+
+#### app/ui/youtube_upload_manager_broken.py
+  L78: - Điá»n App name, User support email, Developer email
+  L96: BƯỚC 6 - Nhập vào phần má»m:
+  L106: - Chấp nhận các quyá»n YouTube
+  L111: - Xác nhận có tên kênh, Channel ID và quyá»n đăng bài
+  L116: - Thiếu quyá»n: Thêm scope youtube.upload vào OAuth consent
+  L119: LƯU Ã BẢO MẬT:
+  L123: - CHỈ đăng video bạn sở hữu hoặc có quyá»n
+

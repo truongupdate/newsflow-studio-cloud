@@ -1,0 +1,30 @@
+C?n 7 l?i:
+
+tiktok_manager.confirm_save_detail_message:
+  'Bạn có muốn lưu thay đổi không?'
+  Bạn có muốn lưu thay đổi không?
+
+news_feed.clear_confirm:
+  'Xóa toàn bộ tin đã lưu? Thao tác này không thể hoàn tác. Bạn có thể cào lại theo lựa chọn nguồn hiện tại sau đó.'
+  Xóa toàn bộ tin đã lưu? Thao tác này không thể hoàn tác. Bạn có thể cào lại theo lựa chọn nguồn hiện tại sau đó.
+
+video_studio.delete_drafts_confirm:
+  'Xóa tất cả video nháp đang chờ? Video đã render, bị lỗi và đang chạy sẽ được giữ lại.'
+  Xóa tất cả video nháp đang chờ? Video đã render, bị lỗi và đang chạy sẽ được giữ lại.
+
+video_studio.delete_all_confirm:
+  'Xóa toàn bộ video trong hàng ếợi? Video nháp, đã xong, bị lỗi và đang chạy đều sẽ bị xóa. Thao tác này không thể hoàn tác.'
+  Xóa toàn bộ video trong hàng ếợi? Video nháp, đã xong, bị lỗi và đang chạy đều sẽ bị xóa. Thao tác này không thể hoàn tác.
+
+video_studio.render_concurrency_prompt:
+  'Render bao nhiêu video cùng lúc?'
+  Render bao nhiêu video cùng lúc?
+
+video_studio.delete_video_confirm:
+  'Xóa video đã chọn? Hành động này không thể hoàn tác.'
+  Xóa video đã chọn? Hành động này không thể hoàn tác.
+
+video_studio.delete_video_confirm_many:
+  'Xóa {count} video đã chọn? Hành động này không thể hoàn tác.'
+  Xóa {count} video đã chọn? Hành động này không thể hoàn tác.
+

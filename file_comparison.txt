@@ -1,0 +1,16 @@
+
+=== vi.json ===
+valid_json: True
+error_chars: 7
+sample: Đang mở NewsFlow AI
+size: 53406
+
+=== vi_backup.json ===
+valid_json: False
+error: Unexpected UTF-8 BOM (decode using utf-8-sig): line 1 column 1 (char 0)
+
+=== vi_fixed.json ===
+valid_json: True
+error_chars: 1272
+sample: Đang m� NewsFlow AI
+size: 53344

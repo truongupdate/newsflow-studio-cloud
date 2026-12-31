@@ -1,0 +1,43 @@
+﻿        
+        # Form input section (similar to TikTok manager)
+        form_group = QGroupBox(tr("youtube_manager.channel_information"))
+        form_layout = QGridLayout()
+        form_layout.setSpacing(10)
+        
+        # Row 1: Channel ID, Channel Name, Group
+        form_layout.addWidget(QLabel(tr("youtube_manager.channel_id")), 0, 0)
+        self._channel_id_input = QLineEdit()
+        self._channel_id_input.setPlaceholderText(tr("youtube_manager.channel_id_placeholder"))
+        form_layout.addWidget(self._channel_id_input, 0, 1)
+        
+        form_layout.addWidget(QLabel(tr("youtube_manager.channel_name")), 0, 2)
+        self._channel_name_input = QLineEdit()
+        self._channel_name_input.setPlaceholderText(tr("youtube_manager.channel_name_placeholder"))
+        form_layout.addWidget(self._channel_name_input, 0, 3)
+        
+        form_layout.addWidget(QLabel(tr("youtube_manager.group")), 0, 4)
+        self._group_combo = QComboBox()
+        self._group_combo.setEditable(True)
+        self._group_combo.setPlaceholderText(tr("youtube_manager.group_placeholder"))
+        self._refresh_group_combo()
+        form_layout.addWidget(self._group_combo, 0, 5)
+        
+        # Row 2: Profile, Proxy, Cookie
+        form_layout.addWidget(QLabel(tr("youtube_manager.profile")), 1, 0)
+        self._profile_input = QLineEdit()
+        self._profile_input.setPlaceholderText(tr("youtube_manager.profile_placeholder"))
+        form_layout.addWidget(self._profile_input, 1, 1)
+        
+        form_layout.addWidget(QLabel(tr("youtube_manager.proxy")), 1, 2)
+        self._proxy_input = QLineEdit()
+        self._proxy_input.setPlaceholderText(tr("youtube_manager.proxy_placeholder"))
+        form_layout.addWidget(self._proxy_input, 1, 3)
+        
+        form_layout.addWidget(QLabel(tr("youtube_manager.cookie")), 1, 4)
+        self._cookie_input = QLineEdit()
+        self._cookie_input.setPlaceholderText(tr("youtube_manager.cookie_placeholder"))
+        form_layout.addWidget(self._cookie_input, 1, 5)
+        
+        form_group.setLayout(form_layout)
+        layout.addWidget(form_group)
+

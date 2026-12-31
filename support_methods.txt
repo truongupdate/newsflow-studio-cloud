@@ -1,0 +1,78 @@
+﻿    def add_channel_data(self, channel: dict) -> None:
+        """Add channel data to table."""
+        row = self.channel_table.rowCount()
+        self.channel_table.insertRow(row)
+        
+        # Checkbox
+        checkbox = QCheckBox()
+        checkbox_widget = QWidget()
+        checkbox_layout = QHBoxLayout(checkbox_widget)
+        checkbox_layout.addWidget(checkbox)
+        checkbox_layout.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        checkbox_layout.setContentsMargins(0, 0, 0, 0)
+        self.channel_table.setCellWidget(row, 0, checkbox_widget)
+        
+        # Data columns
+        self.channel_table.setItem(row, 1, QTableWidgetItem(channel.get('id', '')))
+        self.channel_table.setItem(row, 2, QTableWidgetItem(channel.get('name', '')))
+        self.channel_table.setItem(row, 3, QTableWidgetItem(channel.get('profile', '')))
+        self.channel_table.setItem(row, 4, QTableWidgetItem(channel.get('proxy', '')))
+        self.channel_table.setItem(row, 5, QTableWidgetItem(channel.get('cookie', '')))
+        self.channel_table.setItem(row, 6, QTableWidgetItem(channel.get('group', '')))
+        self.channel_table.setItem(row, 7, QTableWidgetItem('Active' if channel.get('enabled', True) else 'Disabled'))
+        
+        # Action button
+        self._add_channel_action_button(row)
+        
+    def get_selected_channel_rows(self) -> list[int]:
+        """Get list of selected row indices."""
+        selected = []
+        for row in range(self.channel_table.rowCount()):
+            checkbox_widget = self.channel_table.cellWidget(row, 0)
+            if checkbox_widget:
+                checkbox = checkbox_widget.findChild(QCheckBox)
+                if checkbox and checkbox.isChecked():
+                    selected.append(row)
+        return selected
+        
+    def update_channel_row(self, row: int, updates: dict) -> None:
+        """Update channel row with new data."""
+        if 'name' in updates:
+            self.channel_table.item(row, 2).setText(updates['name'])
+        if 'profile' in updates:
+            self.channel_table.item(row, 3).setText(updates['profile'])
+        if 'proxy' in updates:
+            self.channel_table.item(row, 4).setText(updates['proxy'])
+        if 'cookie' in updates:
+            self.channel_table.item(row, 5).setText(updates['cookie'])
+        if 'group' in updates:
+            self.channel_table.item(row, 6).setText(updates['group'])
+            
+    def delete_channel_at_row(self, row: int) -> None:
+        """Delete channel at specified row."""
+        self.channel_table.removeRow(row)
+        
+    def verify_channel_at_row(self, row: int) -> None:
+        """Verify channel credentials at specified row."""
+        # Implement verification logic
+        channel_id = self.channel_table.item(row, 1).text()
+        # TODO: Add actual verification API call
+        QMessageBox.information(self, tr("youtube_manager.verify"),
+                              f"Verifying channel: {channel_id}")
+        
+    def toggle_channel_at_row(self, row: int) -> None:
+        """Toggle enabled status at specified row."""
+        status_item = self.channel_table.item(row, 7)
+        current_status = status_item.text()
+        new_status = 'Disabled' if current_status == 'Active' else 'Active'
+        status_item.setText(new_status)
+        
+    def get_channel_groups(self) -> list[str]:
+        """Get unique channel groups from table."""
+        groups = set()
+        for row in range(self.channel_table.rowCount()):
+            group_item = self.channel_table.item(row, 6)
+            if group_item and group_item.text():
+                groups.add(group_item.text())
+        return sorted(list(groups))
+

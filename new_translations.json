@@ -1,0 +1,23 @@
+﻿{
+    "youtube_manager.channel_information": "Thông tin kênh",
+    "youtube_manager.channel_id": "ID Kênh",
+    "youtube_manager.channel_id_placeholder": "Nhập ID kênh YouTube",
+    "youtube_manager.channel_name": "Tên kênh",
+    "youtube_manager.channel_name_placeholder": "Nhập tên hiển thị kênh",
+    "youtube_manager.group": "Nhóm",
+    "youtube_manager.group_placeholder": "Chọn hoặc nhập nhóm",
+    "youtube_manager.profile": "Hồ sơ",
+    "youtube_manager.profile_placeholder": "Nhập thông tin profile",
+    "youtube_manager.proxy": "Proxy",
+    "youtube_manager.proxy_placeholder": "Nhập proxy (nếu có)",
+    "youtube_manager.cookie": "Cookie",
+    "youtube_manager.cookie_placeholder": "Nhập cookie xác thực",
+    "youtube_manager.new_channel": "Kênh mới",
+    "youtube_manager.import_channels": "Nhập kênh",
+    "youtube_manager.save_channel": "Lưu kênh",
+    "youtube_manager.update_selected": "Cập nhật đã chọn",
+    "youtube_manager.delete_selected": "Xóa đã chọn",
+    "youtube_manager.verify": "Kiểm tra",
+    "youtube_manager.toggle_status": "Bật/Tắt",
+    "youtube_manager.refresh": "Làm mới"
+}

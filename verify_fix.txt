@@ -1,0 +1,2 @@
+Has '??i': False
+Value: Xóa toàn bộ video trong hàng ếợi? Video nháp, đã xong, bị lỗi và đang chạy đều sẽ bị xóa. Thao tác này không thể hoàn tác.

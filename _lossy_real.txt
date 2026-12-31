@@ -1,0 +1,51 @@
+#### app/locales/vi.json
+  L298: "confirm_save_detail_message": "B?n c? mu?n l?u thay ??i kh?ng?",
+  L719: "account_guide_detail": "HƯỚNG DẪN KẾT NỐI TRANG FACEBOOK VÀO PHẦN MỀM ĐỂ ĐĂNG BÀI\n\n════════════════════════════════════════════════════════════════════\n\nMỤC TIÊU: Kế
+
+#### app_newsflow_legacy/locales/vi.json
+  L667: "account_guide_detail": "HƯỚNG DẪN KẾT NỐI TRANG FACEBOOK VÀO PHẦN MỀM ĐỂ ĐĂNG BÀI\n\n════════════════════════════════════════════════════════════════════\n\nMỤC TIÊU: Kế
+
+#### app/core/reup/uploaders.py
+  L285: url = f"https://www.youtube.com/watch?v={remote_id}" if remote_id else ""
+
+#### app_newsflow_legacy/services/viral_scoring_service.py
+  L45: NewsCategory.SHOWBIZ: ("actor", "singer", "celebrity", "ca s?", "diồn viồn", "showbiz", "sao", "nghệ s?", "hoa h?u", "idol"),
+  L50: NewsCategory.POLITICS: ("election", "minister", "policy", "chình ph?", "quốc h?i", "thể tđãng", "bộ trđãng", "ch? từch", "nghệ quy?t", "chình s?ch"),
+  L53: NewsCategory.EDUCATION: ("education", "school", "giáo d?c", "học sinh", "sinh viồn", "tuyồn sinh", "đãi học", "điểm thi"),
+  L54: NewsCategory.HEALTH: ("health", "hospital", "s?c kh?e", "bộnh", "bộc s?", "bộnh viồn", "vaccine", "ung thể", "?i?u trỏ"),
+  L55: NewsCategory.LIFESTYLE: ("lifestyle", "đãi sồng", "gia đãnh", "từnh y?u", "thểi quen", "phong cóch"),
+  L56: NewsCategory.TRAVEL: ("travel", "tourism", "du l?ch", "điểm đãn", "nghệ dđãng", "kh?m ph?"),
+  L58: NewsCategory.CULTURE: ("culture", "vồn hỏa", "l? h?i", "di sồn", "truyồn thạng", "nghệ thu?t"),
+  L59: NewsCategory.AUTO: ("car", "motorbike", "? từ", "xe m?y", "xe h?i", "vinfast", "m? từ"),
+  L61: NewsCategory.YOUTH: ("gen z", "giái trỏ", "trend", "viral", "mồng x? h?i", "tiktok", "hot trend"),
+  L70: "vôa x?y ra",
+  L76: "g?y s?c",
+
+#### app_newsflow_legacy/services/vietnamese_normalizer.py
+  L631: _ROMAN_RE = re.compile(r"\b(M{0,3}(?:CM|CD|D?C{0,3})(?:XC|XL|L?X{0,3})(?:IX|IV|V?I{0,3}))\b")
+  L1345: r"(M{0,3}(?:CM|CD|D?C{0,3})(?:XC|XL|L?X{0,3})(?:IX|IV|V?I{0,3}))\b",
+
+#### tests/unit/test_image_filter.py
+  L20: "https://i1-giaitri.vnecdn.net/2026/06/01/aaefa8dda-real-8821-1650.jpg?w=1200",
+  L21: "https://iv1.vnecdn.net/giaitri/images/web/2026/06/01/tiet-muc-real.jpg?w=0",
+  L57: assert is_content_image("https://x/logo.svg?v=2") is False
+  L73: "https://sohanews.sohacdn.com/2026/6/11/clip.gif?w=478",
+
+#### tests/unit/test_news_feed_service.py
+  L166: "https://i1-giaitri.vnecdn.net/2026/06/01/real-photo.jpg?w=1200",
+  L169: "https://iv1.vnecdn.net/giaitri/images/web/2026/06/01/real-2.jpg?w=0",
+  L175: assert item.thumbnail == "https://i1-giaitri.vnecdn.net/2026/06/01/real-photo.jpg?w=1200"
+
+#### app/tests/test_ai_video_factory_tabs.py
+  L1208: url_source = "https://www.youtube.com/watch?v=abc123"
+  L1548: "Bản dịch sang Tiồng Vi?t có quá nhiều dňng gi\u1ed1ng nguyęn văn nguồn "
+
+#### tests/integration/test_factcheck_integration.py
+  L57: _GOOGLE_NEWS_RSS = "https://news.google.com/rss/search?q={query}&hl=en-US&gl=US&ceid=US:en"
+
+#### tests/unit/test_settings_panel.py
+  L492: "Nhạn thđãng hi?u",
+
+#### docs/facebook_real_integration_spec.md
+  L47: **Fallback:** If structure is ambiguous, attempt Graph API `/me?fields=id` and check for `category` field (pages have it, users don't).
+

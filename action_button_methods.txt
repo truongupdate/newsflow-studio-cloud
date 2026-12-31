@@ -1,0 +1,89 @@
+﻿    def _add_channel_action_button(self, row: int) -> None:
+        """Add action button with dropdown menu to channel row."""
+        action_button = QPushButton("...")
+        action_button.setMaximumWidth(40)
+        
+        menu = QMenu(action_button)
+        
+        edit_action = menu.addAction(tr("youtube_manager.edit_channel"))
+        edit_action.triggered.connect(lambda: self._edit_channel_at_row(row))
+        
+        update_action = menu.addAction(tr("youtube_manager.update_selected_channels"))
+        update_action.triggered.connect(lambda: self._update_channel_row_action(row))
+        
+        verify_action = menu.addAction(tr("youtube_manager.verify_channels"))
+        verify_action.triggered.connect(lambda: self.verify_channel_at_row(row))
+        
+        toggle_action = menu.addAction(tr("youtube_manager.toggle_channels"))
+        toggle_action.triggered.connect(lambda: self.toggle_channel_at_row(row))
+        
+        menu.addSeparator()
+        
+        export_action = menu.addAction(tr("youtube_manager.export_channels"))
+        export_action.triggered.connect(lambda: self._export_channel_at_row(row))
+        
+        import_action = menu.addAction(tr("youtube_manager.import_channels"))
+        import_action.triggered.connect(self._import_channels)
+        
+        menu.addSeparator()
+        
+        delete_action = menu.addAction(tr("youtube_manager.delete_selected_channels"))
+        delete_action.triggered.connect(lambda: self._delete_channel_at_row_action(row))
+        
+        action_button.setMenu(menu)
+        self.channel_table.setCellWidget(row, 8, action_button)
+        
+    def _edit_channel_at_row(self, row: int) -> None:
+        """Load channel data into form for editing."""
+        self._channel_id_input.setText(self.channel_table.item(row, 1).text())
+        self._channel_name_input.setText(self.channel_table.item(row, 2).text())
+        self._profile_input.setText(self.channel_table.item(row, 3).text())
+        self._proxy_input.setText(self.channel_table.item(row, 4).text())
+        self._cookie_input.setText(self.channel_table.item(row, 5).text())
+        self._group_combo.setCurrentText(self.channel_table.item(row, 6).text())
+        
+    def _update_channel_row_action(self, row: int) -> None:
+        """Update single channel row."""
+        updates = {}
+        if self._channel_name_input.text().strip():
+            updates['name'] = self._channel_name_input.text().strip()
+        if self._profile_input.text().strip():
+            updates['profile'] = self._profile_input.text().strip()
+        if self._proxy_input.text().strip():
+            updates['proxy'] = self._proxy_input.text().strip()
+        if self._cookie_input.text().strip():
+            updates['cookie'] = self._cookie_input.text().strip()
+        if self._group_combo.currentText().strip():
+            updates['group'] = self._group_combo.currentText().strip()
+            
+        if updates:
+            self.update_channel_row(row, updates)
+            
+    def _delete_channel_at_row_action(self, row: int) -> None:
+        """Delete single channel with confirmation."""
+        reply = QMessageBox.question(self, tr("youtube_manager.confirm"),
+                                    tr("youtube_manager.confirm_delete").format(1),
+                                    QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No)
+        if reply == QMessageBox.StandardButton.Yes:
+            self.delete_channel_at_row(row)
+            
+    def _export_channel_at_row(self, row: int) -> None:
+        """Export single channel to file."""
+        channel_data = {
+            'id': self.channel_table.item(row, 1).text(),
+            'name': self.channel_table.item(row, 2).text(),
+            'profile': self.channel_table.item(row, 3).text(),
+            'proxy': self.channel_table.item(row, 4).text(),
+            'cookie': self.channel_table.item(row, 5).text(),
+            'group': self.channel_table.item(row, 6).text(),
+        }
+        
+        file_path, _ = QFileDialog.getSaveFileName(
+            self, tr("youtube_manager.export_channels"),
+            "", "JSON Files (*.json)"
+        )
+        if file_path:
+            import json
+            with open(file_path, 'w', encoding='utf-8') as f:
+                json.dump(channel_data, f, ensure_ascii=False, indent=4)
+

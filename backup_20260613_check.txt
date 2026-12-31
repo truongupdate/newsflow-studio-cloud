@@ -1,0 +1,6 @@
+startup.loading_title:
+  Đang m� NewsFlow AI
+
+video_studio.delete_all_confirm:
+  Xóa toàn b� video trong hàng �ợi? Video nháp, �ã xong, b� l�i và �ang chạy �ều sẽ b� xóa. Thao tác này không th� hoàn tác.
+

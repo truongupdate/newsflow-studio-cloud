@@ -1,0 +1,41 @@
+C?n 13 l?i:
+
+tiktok_manager.confirm_save_detail_message:
+  Bạn có muốn lưu thay đổi không?
+
+facebook_manager.group_accounts:
+  T?i kho?n trong nhóm
+
+facebook_manager.group_column:
+  Nh?m
+
+facebook_manager.group_created:
+  để t?o nhóm: {name}
+
+facebook_manager.group_updated:
+  để c?p nh?t nhóm: {name}
+
+facebook_manager.group_deleted:
+  để x?a nhóm: {name}
+
+facebook_manager.copy_guide_success:
+  để sao ch?p hướng dẫn vào clipboard!
+
+news_feed.clear_confirm:
+  Xóa toàn b� tin �ã lưu? Thao tác này không th� hoàn tác. Bạn có th� cào lại theo lựa chọn ngu�n hi�n tại sau �ó.
+
+video_studio.delete_drafts_confirm:
+  Xóa tất cả video nháp �ang chờ? Video �ã render, b� l�i và �ang chạy sẽ �ược giữ lại.
+
+video_studio.delete_all_confirm:
+  Xóa toàn b� video trong hàng �ợi? Video nháp, �ã xong, b� l�i và �ang chạy �ều sẽ b� xóa. Thao tác này không th� hoàn tác.
+
+video_studio.render_concurrency_prompt:
+  Render bao nhiêu video cùng lúc?
+
+video_studio.delete_video_confirm:
+  Xóa video �ã chọn? Hành ��ng này không th� hoàn tác.
+
+video_studio.delete_video_confirm_many:
+  Xóa {count} video �ã chọn? Hành ��ng này không th� hoàn tác.
+

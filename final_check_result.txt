@@ -1,0 +1,17 @@
+=== KI?M TRA SAU KHI S?A ===
+
+startup.loading_status: ? OK
+  Đang chuẩn bị cơ sở dữ liệu, dịch vụ và cài đặt đã lưu...
+
+common.refresh: ? OK
+  Làm mới
+
+sidebar.dark_mode: ? OK
+  Giao diện tối
+
+video_studio.delete_all_confirm: ? OK
+  Xóa toàn bộ video trong hàng đợi? Video nháp, đã xong, bị lỗi và đang chạy đều sẽ bị xóa. Thao tác này không thể hoàn tác.
+
+
+==================================================
+? T?T C? C?C TR??NG ?? ???C S?A!

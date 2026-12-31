@@ -1,0 +1,17 @@
+=== TR?NG TH?I HI?N T?I ===
+
+startup.loading_title:
+  Đang mở NewsFlow AI
+
+startup.loading_status:
+  Đang chuẩn bị cơ sở dữ liệu, ddịch vụ và cài đặt đã lưu...
+
+common.refresh:
+  Làm mởi
+
+sidebar.dark_mode:
+  Giao diến tếi
+
+video_studio.delete_all_confirm:
+  Xóa toàn bộ video trong hàng ếợi? Video nháp, đã xong, bị lỗi và đang chạy đều sẽ bị xóa. Thao tác này không thể hoàn tác.
+

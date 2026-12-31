@@ -1,0 +1,6 @@
+youtube-manager current is mgr: True indexOf: 6
+  sub-tab count: 5 titles: ['Video Queue', 'Channels', 'Schedule', 'Logs', 'Settings']
+  mgr class: YouTubeUploadManagerWidget sizeHint: (1632, 557)
+facebook-manager current is mgr: True indexOf: 7
+  sub-tab count: 5 titles: ['Post Queue', 'Pages', 'Schedule', 'Logs', 'Settings']
+  mgr class: FacebookUploadManagerWidget sizeHint: (1852, 561)

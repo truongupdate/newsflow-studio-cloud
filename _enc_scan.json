@@ -1,0 +1,36 @@
+{
+ "mojibake": {
+  "fix_encoding_v2.py": 43,
+  "temp_vi.json": 32,
+  "_ft.py": 6,
+  "_ftc.py": 7,
+  "_ftfy_test.txt": 33,
+  "_inspect_out.txt": 70,
+  "_intentional.txt": 18,
+  "app\\ui\\reup_tab.py": 7,
+  "modules\\nghitts_adapter.py": 1,
+  "tests\\unit\\test_render_service.py": 2,
+  "tests\\unit\\test_script_service.py": 1,
+  "tests\\unit\\test_video_pipeline_service.py": 1
+ },
+ "replacement": {
+  "backup_20260613_check.txt": 10,
+  "errors_final.txt": 33,
+  "errors_remaining.txt": 3,
+  "errors_remaining2.txt": 30,
+  "file_comparison.txt": 1,
+  "fix_vi.py": 3,
+  "fix_vi2.py": 3,
+  "fix_vi3.py": 16,
+  "_encoding_report.json": 12,
+  "app\\ui\\youtube_upload_manager.py": 10,
+  "app\\ui\\youtube_upload_manager_before_fix.py": 14,
+  "app\\ui\\youtube_upload_manager_clean.py": 14,
+  "app_newsflow_legacy\\services\\render_service.py": 4
+ },
+ "not_utf8": [
+  ".tmp_pytest_node.txt",
+  "full_suite.txt",
+  "test_replace.py"
+ ]
+}

@@ -1,0 +1,202 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "newsflow-ai"
+version = "0.1.0"
+description = "NewsFlow AI Desktop - automated news-to-video pipeline with TikTok publishing."
+readme = "README.md"
+requires-python = ">=3.12"
+license = { text = "Proprietary" }
+authors = [{ name = "NewsFlow AI Team" }]
+dependencies = [
+    "PySide6==6.8.1.1",
+    "SQLAlchemy==2.0.36",
+    "aiosqlite==0.20.0",
+    "alembic==1.14.0",
+    "pydantic==2.13.4",
+    "pydantic-settings==2.7.1",
+    "PyYAML==6.0.2",
+    "python-dotenv==1.0.1",
+    "python-json-logger==3.2.1",
+    "httpx==0.28.1",
+    "ddgs==9.14.4",
+    "feedparser==6.0.11",
+    "trafilatura==2.0.0",
+    "newspaper3k==0.2.8",
+    "beautifulsoup4==4.12.3",
+    # Headless-browser fallback for JS-rendered article pages; used only when
+    # static extraction yields nothing. Browser binary installed separately via
+    # ``python -m playwright install chromium``.
+    "playwright==1.60.0",
+    "langdetect==1.0.9",
+    "lxml==5.3.0",
+    "Pillow==11.0.0",
+    "moviepy==1.0.3",
+    "cryptography==44.0.0",
+    "APScheduler==3.11.0",
+    "pyqtgraph==0.13.7",
+    "openai==1.58.1",
+    # Multi-model AI providers (lazy-imported; optional at runtime).
+    "google-genai==0.3.0",
+    "anthropic==0.42.0",
+    # Robust JSON parsing for LLM responses (repairs malformed JSON).
+    "json-repair==0.30.3",
+    # Local NGHI-TTS engine (offline Piper/ONNX). Needs Python < 3.13.
+    "piper-tts>=1.2.0",
+    "vietnormalizer>=0.2.3",
+    "numpy>=1.26",
+    "requests>=2.31",
+    "openpyxl==3.1.5",
+    "tiktok-uploader>=1.2.0",
+    # Multi-platform video downloader engine (yt-dlp); see also requirements.txt.
+    "yt-dlp>=2025.1.15",
+    # ReviewPhim Studio video localization stack.
+    "faster-whisper>=1.0",
+    "pysubs2>=1.6",
+    "edge-tts>=7.0",
+    "pyttsx3>=2.90",
+    "melotts>=0.1.2; python_version < '3.13'",
+    "pypinyin>=0.51",
+    "ctranslate2>=4.4",
+    "transformers>=4.40",
+    "sentencepiece>=0.2",
+    "torch>=2.2",
+    "omnivoice==0.2.1",
+    "soundfile>=0.12",
+    "sacremoses>=0.1",
+    "huggingface_hub>=0.23",
+    "argostranslate>=1.9",
+    "opencv-python>=4.8",
+    "paddleocr>=2.7",
+    "paddlepaddle>=3.0; python_version < '3.13'",
+    "rapidocr_onnxruntime>=1.2.3",
+    "pytesseract>=0.3",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest==8.3.4",
+    "pytest-asyncio==0.25.0",
+    "pytest-qt==4.4.0",
+    "pytest-cov==6.0.0",
+    "respx==0.22.0",
+    "ruff==0.8.4",
+    "mypy==1.14.0",
+    "types-PyYAML==6.0.12.20240917",
+    "pyinstaller>=6.0",
+]
+
+[project.scripts]
+newsflow = "app_newsflow_legacy.launcher:main"
+
+[tool.setuptools.packages.find]
+include = ["app*", "app_newsflow_legacy*", "modules*"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+src = ["app", "tests"]
+# Exclude generated migration code, one-off local debug scratch scripts at the
+# repo root (prefixed with "_"), and the developer benchmarking/prototype tools
+# under scripts/ — none of these ship in the app package or run in CI gates.
+extend-exclude = [
+    "app/database/migrations/versions",
+    "_*.py",
+    "scripts",
+]
+
+[tool.ruff.lint]
+select = [
+    "E",    # pycodestyle errors
+    "W",    # pycodestyle warnings
+    "F",    # pyflakes
+    "I",    # isort
+    "N",    # pep8-naming
+    "UP",   # pyupgrade
+    "B",    # flake8-bugbear
+    "C4",   # flake8-comprehensions
+    "SIM",  # flake8-simplify
+    "RUF",  # ruff-specific
+]
+ignore = [
+    "B008",  # function call in default arg (common in DI / FastAPI-style)
+    # The project pins ruff 0.8.4 (see [project.optional-dependencies] dev and
+    # requirements-dev.txt). UP042 exists in 0.8.4 and is suppressed because the
+    # str + Enum -> StrEnum migration is a broad app/DB contract change.
+    "UP042", # str + Enum -> StrEnum migration is a broad app/DB contract change
+    # NOTE: UP046/UP047 (PEP 695 generic syntax) do not exist in ruff 0.8.4 and
+    # were removed from this list because listing unknown selectors makes 0.8.4
+    # fail to parse pyproject.toml. Re-add them only if/when the pinned ruff is
+    # bumped to a release that defines them.
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["N802", "N803", "S101"]
+# Qt overrides (showEvent, paintEvent, eventFilter, ...) must keep their
+# framework-defined camelCase names, so naming checks don't apply to UI code.
+"app/ui/*" = ["N802"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+warn_unused_configs = true
+disallow_untyped_defs = true
+disallow_incomplete_defs = true
+check_untyped_defs = true
+no_implicit_optional = true
+warn_redundant_casts = true
+warn_unused_ignores = true
+warn_return_any = true
+plugins = ["pydantic.mypy"]
+
+[[tool.mypy.overrides]]
+module = [
+    "feedparser.*",
+    "trafilatura.*",
+    "newspaper.*",
+    "langdetect.*",
+    "bs4.*",
+    "moviepy.*",
+    "pyqtgraph.*",
+    "apscheduler.*",
+    "google.*",
+    "anthropic.*",
+]
+ignore_missing_imports = true
+
+# The UI layer subclasses and overrides methods from PySide6/pyqtgraph, whose
+# type stubs are incomplete and vary across versions. Relax only the two strict
+# sub-flags that this causes; the rest of strict mode still applies to UI code.
+[[tool.mypy.overrides]]
+module = ["app.ui.*"]
+warn_unused_ignores = false
+disallow_subclassing_any = false
+
+[tool.pytest.ini_options]
+minversion = "8.0"
+testpaths = ["tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+addopts = "--strict-markers -ra"
+markers = [
+    "integration: tests that hit real external services (require credentials)",
+    "slow: long-running tests",
+    "e2e: end-to-end tests with real API interactions",
+]
+
+[tool.coverage.run]
+source = ["app"]
+omit = ["app/ui/assets/*", "*/migrations/*"]
+
+[tool.coverage.report]
+fail_under = 80
+show_missing = true
+exclude_lines = [
+    "pragma: no cover",
+    "if TYPE_CHECKING:",
+    "raise NotImplementedError",
+    "@abstractmethod",
+]
+

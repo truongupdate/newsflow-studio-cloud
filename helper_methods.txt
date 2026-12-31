@@ -1,0 +1,137 @@
+﻿    def _clear_form_inputs(self) -> None:
+        """Clear all form inputs for new channel entry."""
+        self._channel_id_input.clear()
+        self._channel_name_input.clear()
+        self._profile_input.clear()
+        self._proxy_input.clear()
+        self._cookie_input.clear()
+        self._group_combo.setCurrentText("")
+        
+    def _save_channel_from_form(self) -> None:
+        """Save channel from form inputs."""
+        channel_id = self._channel_id_input.text().strip()
+        channel_name = self._channel_name_input.text().strip()
+        profile = self._profile_input.text().strip()
+        proxy = self._proxy_input.text().strip()
+        cookie = self._cookie_input.text().strip()
+        group = self._group_combo.currentText().strip()
+        
+        if not channel_id or not channel_name:
+            QMessageBox.warning(self, tr("youtube_manager.error"), 
+                              tr("youtube_manager.channel_id_name_required"))
+            return
+            
+        # Create channel dict
+        channel = {
+            "id": channel_id,
+            "name": channel_name,
+            "profile": profile,
+            "proxy": proxy,
+            "cookie": cookie,
+            "group": group,
+            "enabled": True
+        }
+        
+        # Save to database or config
+        self.add_channel_data(channel)
+        self.refresh_channels_from_owner()
+        self._clear_form_inputs()
+        
+    def _import_channels(self) -> None:
+        """Import channels from file."""
+        file_path, _ = QFileDialog.getOpenFileName(
+            self, tr("youtube_manager.import_channels"),
+            "", "JSON Files (*.json);;All Files (*.*)"
+        )
+        if file_path:
+            try:
+                with open(file_path, 'r', encoding='utf-8') as f:
+                    channels = json.load(f)
+                for channel in channels:
+                    self.add_channel_data(channel)
+                self.refresh_channels_from_owner()
+                QMessageBox.information(self, tr("youtube_manager.success"),
+                                      f"{len(channels)} channels imported")
+            except Exception as e:
+                QMessageBox.critical(self, tr("youtube_manager.error"), str(e))
+                
+    def _update_selected_channels(self) -> None:
+        """Update selected channels with form data."""
+        selected_rows = self.get_selected_channel_rows()
+        if not selected_rows:
+            QMessageBox.warning(self, tr("youtube_manager.error"),
+                              tr("youtube_manager.no_channels_selected"))
+            return
+            
+        # Get form data
+        updates = {}
+        if self._channel_name_input.text().strip():
+            updates['name'] = self._channel_name_input.text().strip()
+        if self._profile_input.text().strip():
+            updates['profile'] = self._profile_input.text().strip()
+        if self._proxy_input.text().strip():
+            updates['proxy'] = self._proxy_input.text().strip()
+        if self._cookie_input.text().strip():
+            updates['cookie'] = self._cookie_input.text().strip()
+        if self._group_combo.currentText().strip():
+            updates['group'] = self._group_combo.currentText().strip()
+            
+        if not updates:
+            QMessageBox.warning(self, tr("youtube_manager.error"),
+                              tr("youtube_manager.no_updates_specified"))
+            return
+            
+        # Apply updates to selected
+        for row in selected_rows:
+            self.update_channel_row(row, updates)
+            
+        self.refresh_channels_from_owner()
+        
+    def _delete_selected_channels(self) -> None:
+        """Delete selected channels."""
+        selected_rows = self.get_selected_channel_rows()
+        if not selected_rows:
+            QMessageBox.warning(self, tr("youtube_manager.error"),
+                              tr("youtube_manager.no_channels_selected"))
+            return
+            
+        reply = QMessageBox.question(self, tr("youtube_manager.confirm"),
+                                    tr("youtube_manager.confirm_delete").format(len(selected_rows)),
+                                    QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No)
+        if reply == QMessageBox.StandardButton.Yes:
+            for row in reversed(sorted(selected_rows)):
+                self.delete_channel_at_row(row)
+            self.refresh_channels_from_owner()
+            
+    def _verify_selected_channels(self) -> None:
+        """Verify selected channels."""
+        selected_rows = self.get_selected_channel_rows()
+        if not selected_rows:
+            QMessageBox.warning(self, tr("youtube_manager.error"),
+                              tr("youtube_manager.no_channels_selected"))
+            return
+            
+        # Implement verification logic
+        for row in selected_rows:
+            self.verify_channel_at_row(row)
+            
+    def _toggle_selected_channels(self) -> None:
+        """Toggle enabled status of selected channels."""
+        selected_rows = self.get_selected_channel_rows()
+        if not selected_rows:
+            QMessageBox.warning(self, tr("youtube_manager.error"),
+                              tr("youtube_manager.no_channels_selected"))
+            return
+            
+        for row in selected_rows:
+            self.toggle_channel_at_row(row)
+            
+        self.refresh_channels_from_owner()
+        
+    def _refresh_group_combo(self) -> None:
+        """Refresh group combo box with existing groups."""
+        self._group_combo.clear()
+        # Get groups from database/config
+        groups = self.get_channel_groups()
+        self._group_combo.addItems(groups)
+

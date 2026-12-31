@@ -1,0 +1,2 @@
+Fixed all remaining encoding errors!
+Applied 7 final fixes

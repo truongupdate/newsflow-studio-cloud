@@ -1,0 +1,20 @@
+﻿=== BEFORE (2 rows) ===
+
+Row 1 (Import/Bulk):
+[Chọn video] [Chọn thư mục] [Tải lại] | [Thêm tài khoản] [Gán tài khoản] [Mô tả] [Hashtag] [Quyền riêng tư] [Lịch đăng]
+
+Row 2 (Queue/Run/Export):  
+[Tạo hàng đợi] [Chạy thử] | [Bắt đầu] [Tạm dừng] [Dừng] | [Xuất log]
+
+====================================
+
+=== AFTER (1 row) ===
+
+Single Row (Import/Bulk/Run/Export):
+[Chọn video] [Chọn thư mục] [Tải lại] | [Thêm tài khoản] [Gán tài khoản] [Mô tả] [Hashtag] [Quyền riêng tư] | [Bắt đầu] [Tạm dừng] [Dừng] | [Xuất log]
+
+REMOVED: 
+- [Tạo hàng đợi] button
+- [Chạy thử] button  
+- [Lịch đăng] button (from bulk section)
+

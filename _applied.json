@@ -1,0 +1,19 @@
+{
+ "backup_check.txt": 3,
+ "fix_encoding_v2.py": 55,
+ "pyproject.toml": 1,
+ "temp_en.json": 2,
+ "temp_vi.json": 1263,
+ "app\\core\\auto_translate\\stages\\translate.py": 1,
+ "app\\locales\\en.json": 2,
+ "app\\providers\\tts_edge.py": 1,
+ "app\\tests\\test_auto_translate_stages.py": 4,
+ "app\\tests\\test_foreign_text_mask.py": 1,
+ "app\\ui\\reup_tab.py": 92,
+ "app\\ui\\youtube_upload_manager_broken.py": 7,
+ "app_newsflow_legacy\\locales\\en.json": 2,
+ "docs\\hardcoded_vn_full.json": 1,
+ "tests\\unit\\test_render_backend.py": 7,
+ "tests\\unit\\test_render_service.py": 2,
+ "tests\\unit\\test_video_pipeline_service.py": 1
+}

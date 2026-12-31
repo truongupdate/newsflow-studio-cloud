@@ -1,0 +1,66 @@
+# Runtime dependencies (pinned). Mirror of [project].dependencies in pyproject.toml.
+PySide6==6.8.1.1
+SQLAlchemy==2.0.36
+aiosqlite==0.20.0
+alembic==1.14.0
+pydantic==2.13.4
+pydantic-settings==2.7.1
+PyYAML==6.0.2
+python-dotenv==1.0.1
+python-json-logger==3.2.1
+httpx==0.28.1
+ddgs==9.14.4
+feedparser==6.0.11
+trafilatura==2.0.0
+newspaper3k==0.2.8
+beautifulsoup4==4.12.3
+# Headless-browser fallback for JS-rendered article pages (Dan Tri dt360/
+# PhotoStory/e-magazine, Tien Phong). Used only when static extraction yields
+# nothing. Requires a one-time browser install: python -m playwright install chromium
+playwright==1.60.0
+langdetect==1.0.9
+lxml==5.3.0
+Pillow==11.0.0
+moviepy==1.0.3
+cryptography==44.0.0
+APScheduler==3.11.0
+pyqtgraph==0.13.7
+openai==1.58.1
+json-repair==0.30.3
+tiktok-uploader>=1.2.0
+
+# --- Multi-platform video downloader (yt-dlp) ---
+# Official upstream project: https://github.com/yt-dlp/yt-dlp
+# Powers the "Tải video đa nền tảng" tab (download, playlist, channel scraping).
+yt-dlp>=2025.1.15
+
+# --- Local NGHI-TTS engine (offline Piper/ONNX) ---
+# Requires Python < 3.13 (this project targets 3.12). Provides offline Vietnamese
+# voice synthesis by reusing an existing NGHI-TTS installation in place.
+piper-tts>=1.2.0
+vietnormalizer>=0.2.3
+numpy>=1.26
+requests>=2.31
+openpyxl==3.1.5
+
+# --- ReviewPhim Studio video localization stack ---
+faster-whisper>=1.0
+pysubs2>=1.6
+edge-tts>=7.0
+pyttsx3>=2.90
+melotts>=0.1.2; python_version < "3.13"
+pypinyin>=0.51
+ctranslate2>=4.4
+transformers>=4.40
+sentencepiece>=0.2
+torch>=2.2
+omnivoice==0.2.1
+soundfile>=0.12
+sacremoses>=0.1
+huggingface_hub>=0.23
+argostranslate>=1.9
+opencv-python>=4.8
+paddleocr>=2.7
+paddlepaddle>=3.0; python_version < "3.13"
+rapidocr_onnxruntime>=1.2.3
+pytesseract>=0.3

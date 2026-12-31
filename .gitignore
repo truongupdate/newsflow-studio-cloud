@@ -1,0 +1,12 @@
+.env
+cloud_state/
+tokens/
+data/
+output/
+temp/
+logs/
+__pycache__/
+*.pyc
+*.db
+*.mp4
+*.onnx

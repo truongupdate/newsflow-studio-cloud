@@ -1,0 +1,23 @@
+Found 7 fields with bad patterns:
+
+tiktok_manager.confirm_save_detail_message (contains '?'):
+  Bạn có muốn lưu thay đổi không?
+
+news_feed.clear_confirm (contains '?'):
+  Xóa toàn bộ tin đã lưu? Thao tác này không thể hoàn tác. Bạn có thể cào lại theo lựa chọn nguồn hiện tại sau đó.
+
+video_studio.delete_drafts_confirm (contains '?'):
+  Xóa tất cả video nháp đang chờ? Video đã render, bị lỗi và đang chạy sẽ được giữ lại.
+
+video_studio.delete_all_confirm (contains '?'):
+  Xóa toàn bộ video trong hàng ếợi? Video nháp, đã xong, bị lỗi và đang chạy đều sẽ bị xóa. Thao tác này không thể hoàn tác.
+
+video_studio.render_concurrency_prompt (contains '?'):
+  Render bao nhiêu video cùng lúc?
+
+video_studio.delete_video_confirm (contains '?'):
+  Xóa video đã chọn? Hành động này không thể hoàn tác.
+
+video_studio.delete_video_confirm_many (contains '?'):
+  Xóa {count} video đã chọn? Hành động này không thể hoàn tác.
+

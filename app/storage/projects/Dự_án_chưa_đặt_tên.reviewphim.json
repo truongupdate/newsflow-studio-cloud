@@ -1,0 +1,1407 @@
+{
+  "schema_version": 1,
+  "project_id": "fff2d0d2-1ee3-4c12-8548-cef71c14dc10",
+  "name": "Dự án chưa đặt tên",
+  "created_at": "2026-04-24T02:45:06.221433+00:00",
+  "updated_at": "2026-04-24T02:50:55.274161+00:00",
+  "source_video": "C:\\Users\\truon\\Downloads\\tiktok_no_wm.mp4",
+  "metadata": {
+    "path": "C:\\Users\\truon\\Downloads\\tiktok_no_wm.mp4",
+    "duration": 293.849002,
+    "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+    "bitrate": 1050391,
+    "width": 1024,
+    "height": 576,
+    "fps": 30.0,
+    "video_streams": [
+      {
+        "index": 1,
+        "codec": "h264",
+        "width": 1024,
+        "height": 576,
+        "fps": 30.0
+      }
+    ],
+    "audio_streams": [
+      {
+        "index": 0,
+        "codec": "aac",
+        "language": "und",
+        "channels": 2
+      }
+    ],
+    "subtitle_streams": []
+  },
+  "subtitles": {
+    "original": {
+      "language": "zh",
+      "name": "Nhận diện lời nói",
+      "segments": [
+        {
+          "start_ms": 750,
+          "end_ms": 2990,
+          "text": "那两弟真躲着",
+          "translation": ""
+        },
+        {
+          "start_ms": 15700,
+          "end_ms": 17700,
+          "text": "这天几天太热了",
+          "translation": ""
+        },
+        {
+          "start_ms": 19500,
+          "end_ms": 20500,
+          "text": "好热呀",
+          "translation": ""
+        },
+        {
+          "start_ms": 23300,
+          "end_ms": 23860,
+          "text": "怎么了",
+          "translation": ""
+        },
+        {
+          "start_ms": 24020,
+          "end_ms": 25220,
+          "text": "为什么不动了",
+          "translation": ""
+        },
+        {
+          "start_ms": 29060,
+          "end_ms": 30420,
+          "text": "好热呀",
+          "translation": ""
+        },
+        {
+          "start_ms": 31500,
+          "end_ms": 32380,
+          "text": "好热呀",
+          "translation": ""
+        },
+        {
+          "start_ms": 34780,
+          "end_ms": 36780,
+          "text": "热好热呀",
+          "translation": ""
+        },
+        {
+          "start_ms": 38060,
+          "end_ms": 39380,
+          "text": "这么热的天怎么",
+          "translation": ""
+        },
+        {
+          "start_ms": 39380,
+          "end_ms": 40380,
+          "text": "快去看书啊",
+          "translation": ""
+        },
+        {
+          "start_ms": 41180,
+          "end_ms": 44860,
+          "text": "你也欺负我",
+          "translation": ""
+        },
+        {
+          "start_ms": 44860,
+          "end_ms": 46420,
+          "text": "好热呀",
+          "translation": ""
+        },
+        {
+          "start_ms": 46420,
+          "end_ms": 47420,
+          "text": "喂",
+          "translation": ""
+        },
+        {
+          "start_ms": 47420,
+          "end_ms": 52390,
+          "text": "好多钱",
+          "translation": ""
+        },
+        {
+          "start_ms": 52390,
+          "end_ms": 54790,
+          "text": "你还要付个月的数呢",
+          "translation": ""
+        },
+        {
+          "start_ms": 54790,
+          "end_ms": 56390,
+          "text": "李老板",
+          "translation": ""
+        },
+        {
+          "start_ms": 56390,
+          "end_ms": 59990,
+          "text": "这个天气认太热了",
+          "translation": ""
+        },
+        {
+          "start_ms": 59990,
+          "end_ms": 61830,
+          "text": "我适合乎外做夜啊",
+          "translation": ""
+        },
+        {
+          "start_ms": 61830,
+          "end_ms": 62830,
+          "text": "还有",
+          "translation": ""
+        },
+        {
+          "start_ms": 62830,
+          "end_ms": 64830,
+          "text": "您看这个月的高文补铁",
+          "translation": ""
+        },
+        {
+          "start_ms": 64830,
+          "end_ms": 66830,
+          "text": "你也是我都没有",
+          "translation": ""
+        },
+        {
+          "start_ms": 66830,
+          "end_ms": 67830,
+          "text": "看人物小高文补铁",
+          "translation": ""
+        },
+        {
+          "start_ms": 67830,
+          "end_ms": 69830,
+          "text": "可外面这么高的温度",
+          "translation": ""
+        },
+        {
+          "start_ms": 69830,
+          "end_ms": 70830,
+          "text": "行了 行了",
+          "translation": ""
+        },
+        {
+          "start_ms": 70830,
+          "end_ms": 72830,
+          "text": "我给你提太大公里走公上",
+          "translation": ""
+        },
+        {
+          "start_ms": 72830,
+          "end_ms": 73830,
+          "text": "我手不聊了",
+          "translation": ""
+        },
+        {
+          "start_ms": 73830,
+          "end_ms": 75830,
+          "text": "这么热的天津怎么工作呀",
+          "translation": ""
+        },
+        {
+          "start_ms": 89300,
+          "end_ms": 91300,
+          "text": "陪伯 你要去哪儿",
+          "translation": ""
+        },
+        {
+          "start_ms": 91300,
+          "end_ms": 92300,
+          "text": "快回来",
+          "translation": ""
+        },
+        {
+          "start_ms": 92300,
+          "end_ms": 94300,
+          "text": "快把帽子还给我",
+          "translation": ""
+        },
+        {
+          "start_ms": 94300,
+          "end_ms": 95300,
+          "text": "我都看见你了",
+          "translation": ""
+        },
+        {
+          "start_ms": 95300,
+          "end_ms": 100500,
+          "text": "快出来",
+          "translation": ""
+        },
+        {
+          "start_ms": 100500,
+          "end_ms": 102500,
+          "text": "你被热鱼了",
+          "translation": ""
+        },
+        {
+          "start_ms": 105500,
+          "end_ms": 111050,
+          "text": "这里好多数啊",
+          "translation": ""
+        },
+        {
+          "start_ms": 111050,
+          "end_ms": 115320,
+          "text": "我还不得",
+          "translation": ""
+        },
+        {
+          "start_ms": 115320,
+          "end_ms": 116320,
+          "text": "我还不得",
+          "translation": ""
+        },
+        {
+          "start_ms": 116320,
+          "end_ms": 117320,
+          "text": "我还不得",
+          "translation": ""
+        },
+        {
+          "start_ms": 117320,
+          "end_ms": 118320,
+          "text": "我还不得",
+          "translation": ""
+        },
+        {
+          "start_ms": 118320,
+          "end_ms": 119320,
+          "text": "我还不得",
+          "translation": ""
+        },
+        {
+          "start_ms": 119320,
+          "end_ms": 122320,
+          "text": "这里好多数啊",
+          "translation": ""
+        },
+        {
+          "start_ms": 123320,
+          "end_ms": 126320,
+          "text": "手银底加好两块呀",
+          "translation": ""
+        },
+        {
+          "start_ms": 127320,
+          "end_ms": 130320,
+          "text": "我选拨 这里现在归我了",
+          "translation": ""
+        },
+        {
+          "start_ms": 130320,
+          "end_ms": 132320,
+          "text": "什么声音",
+          "translation": ""
+        },
+        {
+          "start_ms": 135320,
+          "end_ms": 141740,
+          "text": "夏天被我来了",
+          "translation": ""
+        },
+        {
+          "start_ms": 143740,
+          "end_ms": 148810,
+          "text": "不用吃",
+          "translation": ""
+        },
+        {
+          "start_ms": 150810,
+          "end_ms": 152810,
+          "text": "都什么人呢",
+          "translation": ""
+        },
+        {
+          "start_ms": 152810,
+          "end_ms": 154810,
+          "text": "不许动不许动不许动",
+          "translation": ""
+        },
+        {
+          "start_ms": 154810,
+          "end_ms": 156690,
+          "text": "我起起少来",
+          "translation": ""
+        },
+        {
+          "start_ms": 157010,
+          "end_ms": 158690,
+          "text": "这个地方是",
+          "translation": ""
+        },
+        {
+          "start_ms": 159130,
+          "end_ms": 160050,
+          "text": "是我",
+          "translation": ""
+        },
+        {
+          "start_ms": 160050,
+          "end_ms": 162210,
+          "text": "光都想的",
+          "translation": ""
+        },
+        {
+          "start_ms": 162770,
+          "end_ms": 164890,
+          "text": "好与银的",
+          "translation": ""
+        },
+        {
+          "start_ms": 164890,
+          "end_ms": 166970,
+          "text": "不懂什么",
+          "translation": ""
+        },
+        {
+          "start_ms": 166970,
+          "end_ms": 176340,
+          "text": "你们要干什么",
+          "translation": ""
+        },
+        {
+          "start_ms": 176340,
+          "end_ms": 177740,
+          "text": "不,快走开啊",
+          "translation": ""
+        },
+        {
+          "start_ms": 177740,
+          "end_ms": 178540,
+          "text": "我走开啊",
+          "translation": ""
+        },
+        {
+          "start_ms": 178540,
+          "end_ms": 179780,
+          "text": "你刚刚住宿了",
+          "translation": ""
+        },
+        {
+          "start_ms": 179780,
+          "end_ms": 181180,
+          "text": "不,不,不",
+          "translation": ""
+        },
+        {
+          "start_ms": 181780,
+          "end_ms": 182660,
+          "text": "管不着",
+          "translation": ""
+        },
+        {
+          "start_ms": 182660,
+          "end_ms": 183340,
+          "text": "这样吧",
+          "translation": ""
+        },
+        {
+          "start_ms": 183340,
+          "end_ms": 184980,
+          "text": "没让你在这城里啊",
+          "translation": ""
+        },
+        {
+          "start_ms": 184980,
+          "end_ms": 186140,
+          "text": "不过条件事",
+          "translation": ""
+        },
+        {
+          "start_ms": 186140,
+          "end_ms": 187340,
+          "text": "你不许再看数了",
+          "translation": ""
+        },
+        {
+          "start_ms": 187340,
+          "end_ms": 188340,
+          "text": "不,不,不,不",
+          "translation": ""
+        },
+        {
+          "start_ms": 188340,
+          "end_ms": 189740,
+          "text": "打不打呀",
+          "translation": ""
+        },
+        {
+          "start_ms": 189740,
+          "end_ms": 191180,
+          "text": "不,不,不,不,不,不,不",
+          "translation": ""
+        },
+        {
+          "start_ms": 191180,
+          "end_ms": 192580,
+          "text": "不,不,不",
+          "translation": ""
+        },
+        {
+          "start_ms": 193380,
+          "end_ms": 194380,
+          "text": "好 谢谢",
+          "translation": ""
+        },
+        {
+          "start_ms": 194380,
+          "end_ms": 195380,
+          "text": "兄弟",
+          "translation": ""
+        },
+        {
+          "start_ms": 195380,
+          "end_ms": 197380,
+          "text": "让薄仲枪在这儿会不会太明显了",
+          "translation": ""
+        },
+        {
+          "start_ms": 197380,
+          "end_ms": 199380,
+          "text": "兄弟",
+          "translation": ""
+        },
+        {
+          "start_ms": 199380,
+          "end_ms": 201380,
+          "text": "我不会有啊",
+          "translation": ""
+        },
+        {
+          "start_ms": 201380,
+          "end_ms": 205200,
+          "text": "你看",
+          "translation": ""
+        },
+        {
+          "start_ms": 205200,
+          "end_ms": 208200,
+          "text": "薄仲枪在这儿就祖不出傻话事吧",
+          "translation": ""
+        },
+        {
+          "start_ms": 208200,
+          "end_ms": 212340,
+          "text": "好厚啊",
+          "translation": ""
+        },
+        {
+          "start_ms": 212340,
+          "end_ms": 222180,
+          "text": "薄仲枪",
+          "translation": ""
+        },
+        {
+          "start_ms": 222180,
+          "end_ms": 223180,
+          "text": "一起来玩意",
+          "translation": ""
+        },
+        {
+          "start_ms": 225180,
+          "end_ms": 227180,
+          "text": "由我关注枪在",
+          "translation": ""
+        },
+        {
+          "start_ms": 227180,
+          "end_ms": 228180,
+          "text": "保证能应用大行啊",
+          "translation": ""
+        },
+        {
+          "start_ms": 228180,
+          "end_ms": 230180,
+          "text": "你可别偷奔我后腿",
+          "translation": ""
+        },
+        {
+          "start_ms": 231180,
+          "end_ms": 232180,
+          "text": "怎么可能",
+          "translation": ""
+        },
+        {
+          "start_ms": 232180,
+          "end_ms": 234180,
+          "text": "我的足球技术可好了",
+          "translation": ""
+        },
+        {
+          "start_ms": 234180,
+          "end_ms": 235180,
+          "text": "这是黑球",
+          "translation": ""
+        },
+        {
+          "start_ms": 235180,
+          "end_ms": 236180,
+          "text": "人球",
+          "translation": ""
+        },
+        {
+          "start_ms": 236180,
+          "end_ms": 237180,
+          "text": "人球",
+          "translation": ""
+        },
+        {
+          "start_ms": 239740,
+          "end_ms": 240740,
+          "text": "你",
+          "translation": ""
+        },
+        {
+          "start_ms": 241740,
+          "end_ms": 242740,
+          "text": "你",
+          "translation": ""
+        },
+        {
+          "start_ms": 246740,
+          "end_ms": 247740,
+          "text": "你",
+          "translation": ""
+        },
+        {
+          "start_ms": 256579,
+          "end_ms": 257579,
+          "text": "梁晨",
+          "translation": ""
+        },
+        {
+          "start_ms": 262520,
+          "end_ms": 263520,
+          "text": "真傻风情",
+          "translation": ""
+        },
+        {
+          "start_ms": 264520,
+          "end_ms": 265520,
+          "text": "谁呀",
+          "translation": ""
+        },
+        {
+          "start_ms": 265520,
+          "end_ms": 266520,
+          "text": "光都加",
+          "translation": ""
+        },
+        {
+          "start_ms": 266520,
+          "end_ms": 267520,
+          "text": "是李老半的",
+          "translation": ""
+        },
+        {
+          "start_ms": 267520,
+          "end_ms": 268520,
+          "text": "我都看得怎么样了",
+          "translation": ""
+        },
+        {
+          "start_ms": 268520,
+          "end_ms": 270520,
+          "text": "我明天有两川目头",
+          "translation": ""
+        },
+        {
+          "start_ms": 270520,
+          "end_ms": 271520,
+          "text": "什么",
+          "translation": ""
+        },
+        {
+          "start_ms": 271520,
+          "end_ms": 272520,
+          "text": "两川",
+          "translation": ""
+        },
+        {
+          "start_ms": 274520,
+          "end_ms": 277200,
+          "text": "对 两层 快点给我看",
+          "translation": ""
+        },
+        {
+          "start_ms": 277200,
+          "end_ms": 278360,
+          "text": "一笔老板",
+          "translation": ""
+        },
+        {
+          "start_ms": 280680,
+          "end_ms": 281920,
+          "text": "怎么就快了",
+          "translation": ""
+        },
+        {
+          "start_ms": 282160,
+          "end_ms": 283360,
+          "text": "这个李老板",
+          "translation": ""
+        },
+        {
+          "start_ms": 283360,
+          "end_ms": 284440,
+          "text": "这么热的天",
+          "translation": ""
+        },
+        {
+          "start_ms": 284440,
+          "end_ms": 286480,
+          "text": "我上哪去弄两层木头啊",
+          "translation": ""
+        },
+        {
+          "start_ms": 287760,
+          "end_ms": 288840,
+          "text": "远在天边",
+          "translation": ""
+        },
+        {
+          "start_ms": 288840,
+          "end_ms": 289960,
+          "text": "近在眼前",
+          "translation": ""
+        },
+        {
+          "start_ms": 290240,
+          "end_ms": 292120,
+          "text": "不许两头熊在这里",
+          "translation": ""
+        },
+        {
+          "start_ms": 292120,
+          "end_ms": 293480,
+          "text": "我地想想办法",
+          "translation": ""
+        }
+      ],
+      "style": {}
+    },
+    "translated": {
+      "language": "vi",
+      "name": "Bản dịch vi",
+      "segments": [
+        {
+          "start_ms": 750,
+          "end_ms": 2990,
+          "text": "那两弟真躲着",
+          "translation": "Hai anh em đó trốn thật rồi"
+        },
+        {
+          "start_ms": 15700,
+          "end_ms": 17700,
+          "text": "这天几天太热了",
+          "translation": "Mấy hôm nay trời nóng quá"
+        },
+        {
+          "start_ms": 19500,
+          "end_ms": 20500,
+          "text": "好热呀",
+          "translation": "Nóng quá"
+        },
+        {
+          "start_ms": 23300,
+          "end_ms": 23860,
+          "text": "怎么了",
+          "translation": "Có chuyện gì vậy"
+        },
+        {
+          "start_ms": 24020,
+          "end_ms": 25220,
+          "text": "为什么不动了",
+          "translation": "Tại sao bạn không di chuyển?"
+        },
+        {
+          "start_ms": 29060,
+          "end_ms": 30420,
+          "text": "好热呀",
+          "translation": "Nóng quá"
+        },
+        {
+          "start_ms": 31500,
+          "end_ms": 32380,
+          "text": "好热呀",
+          "translation": "Nóng quá"
+        },
+        {
+          "start_ms": 34780,
+          "end_ms": 36780,
+          "text": "热好热呀",
+          "translation": "Trời nóng quá"
+        },
+        {
+          "start_ms": 38060,
+          "end_ms": 39380,
+          "text": "这么热的天怎么",
+          "translation": "Tại sao lại là một ngày nóng như vậy?"
+        },
+        {
+          "start_ms": 39380,
+          "end_ms": 40380,
+          "text": "快去看书啊",
+          "translation": "Đi đọc sách thật nhanh"
+        },
+        {
+          "start_ms": 41180,
+          "end_ms": 44860,
+          "text": "你也欺负我",
+          "translation": "Bạn cũng bắt nạt tôi"
+        },
+        {
+          "start_ms": 44860,
+          "end_ms": 46420,
+          "text": "好热呀",
+          "translation": "Nóng quá"
+        },
+        {
+          "start_ms": 46420,
+          "end_ms": 47420,
+          "text": "喂",
+          "translation": "xin chào"
+        },
+        {
+          "start_ms": 47420,
+          "end_ms": 52390,
+          "text": "好多钱",
+          "translation": "rất nhiều tiền"
+        },
+        {
+          "start_ms": 52390,
+          "end_ms": 54790,
+          "text": "你还要付个月的数呢",
+          "translation": "Bạn vẫn phải trả tiền hàng tháng?"
+        },
+        {
+          "start_ms": 54790,
+          "end_ms": 56390,
+          "text": "李老板",
+          "translation": "Ông chủ Lý"
+        },
+        {
+          "start_ms": 56390,
+          "end_ms": 59990,
+          "text": "这个天气认太热了",
+          "translation": "Thời tiết dạo này nóng quá"
+        },
+        {
+          "start_ms": 59990,
+          "end_ms": 61830,
+          "text": "我适合乎外做夜啊",
+          "translation": "Tôi thích hợp để đi chơi vào ban đêm"
+        },
+        {
+          "start_ms": 61830,
+          "end_ms": 62830,
+          "text": "还有",
+          "translation": "Ngoài ra"
+        },
+        {
+          "start_ms": 62830,
+          "end_ms": 64830,
+          "text": "您看这个月的高文补铁",
+          "translation": "Hãy xem thực phẩm bổ sung sắt của Gaowen trong tháng này"
+        },
+        {
+          "start_ms": 64830,
+          "end_ms": 66830,
+          "text": "你也是我都没有",
+          "translation": "Bạn và tôi cũng không có"
+        },
+        {
+          "start_ms": 66830,
+          "end_ms": 67830,
+          "text": "看人物小高文补铁",
+          "translation": "Xem nhân vật Xiao Gawain để bổ sung sắt"
+        },
+        {
+          "start_ms": 67830,
+          "end_ms": 69830,
+          "text": "可外面这么高的温度",
+          "translation": "Nhưng nhiệt độ bên ngoài cao quá"
+        },
+        {
+          "start_ms": 69830,
+          "end_ms": 70830,
+          "text": "行了 行了",
+          "translation": "Được rồi, được rồi"
+        },
+        {
+          "start_ms": 70830,
+          "end_ms": 72830,
+          "text": "我给你提太大公里走公上",
+          "translation": "Tôi sẽ mang nó đi một chặng đường dài cho bạn trên xe buýt."
+        },
+        {
+          "start_ms": 72830,
+          "end_ms": 73830,
+          "text": "我手不聊了",
+          "translation": "Tôi không muốn nói chuyện nữa"
+        },
+        {
+          "start_ms": 73830,
+          "end_ms": 75830,
+          "text": "这么热的天津怎么工作呀",
+          "translation": "Làm sao bạn có thể làm việc ở Thiên Tân khi thời tiết quá nóng?"
+        },
+        {
+          "start_ms": 89300,
+          "end_ms": 91300,
+          "text": "陪伯 你要去哪儿",
+          "translation": "Bác đi đâu thế?"
+        },
+        {
+          "start_ms": 91300,
+          "end_ms": 92300,
+          "text": "快回来",
+          "translation": "Hãy quay lại sớm"
+        },
+        {
+          "start_ms": 92300,
+          "end_ms": 94300,
+          "text": "快把帽子还给我",
+          "translation": "Hãy nhanh tay đưa cho tôi chiếc mũ"
+        },
+        {
+          "start_ms": 94300,
+          "end_ms": 95300,
+          "text": "我都看见你了",
+          "translation": "Tôi đã nhìn thấy bạn"
+        },
+        {
+          "start_ms": 95300,
+          "end_ms": 100500,
+          "text": "快出来",
+          "translation": "Hãy ra ngoài nhanh chóng"
+        },
+        {
+          "start_ms": 100500,
+          "end_ms": 102500,
+          "text": "你被热鱼了",
+          "translation": "Bạn đã bị cuốn hút"
+        },
+        {
+          "start_ms": 105500,
+          "end_ms": 111050,
+          "text": "这里好多数啊",
+          "translation": "Có rất nhiều ở đây"
+        },
+        {
+          "start_ms": 111050,
+          "end_ms": 115320,
+          "text": "我还不得",
+          "translation": "tôi vẫn không thể"
+        },
+        {
+          "start_ms": 115320,
+          "end_ms": 116320,
+          "text": "我还不得",
+          "translation": "tôi vẫn không thể"
+        },
+        {
+          "start_ms": 116320,
+          "end_ms": 117320,
+          "text": "我还不得",
+          "translation": "tôi vẫn không thể"
+        },
+        {
+          "start_ms": 117320,
+          "end_ms": 118320,
+          "text": "我还不得",
+          "translation": "tôi vẫn không thể"
+        },
+        {
+          "start_ms": 118320,
+          "end_ms": 119320,
+          "text": "我还不得",
+          "translation": "tôi vẫn không thể"
+        },
+        {
+          "start_ms": 119320,
+          "end_ms": 122320,
+          "text": "这里好多数啊",
+          "translation": "Có rất nhiều ở đây"
+        },
+        {
+          "start_ms": 123320,
+          "end_ms": 126320,
+          "text": "手银底加好两块呀",
+          "translation": "Tôi sẽ thêm hai đồng xu nữa vào tay mình."
+        },
+        {
+          "start_ms": 127320,
+          "end_ms": 130320,
+          "text": "我选拨 这里现在归我了",
+          "translation": "Tôi đã chọn nơi này và giờ nó là của tôi"
+        },
+        {
+          "start_ms": 130320,
+          "end_ms": 132320,
+          "text": "什么声音",
+          "translation": "âm thanh gì"
+        },
+        {
+          "start_ms": 135320,
+          "end_ms": 141740,
+          "text": "夏天被我来了",
+          "translation": "Mùa hè đã đến với tôi"
+        },
+        {
+          "start_ms": 143740,
+          "end_ms": 148810,
+          "text": "不用吃",
+          "translation": "Không cần ăn"
+        },
+        {
+          "start_ms": 150810,
+          "end_ms": 152810,
+          "text": "都什么人呢",
+          "translation": "Họ là ai?"
+        },
+        {
+          "start_ms": 152810,
+          "end_ms": 154810,
+          "text": "不许动不许动不许动",
+          "translation": "Đừng cử động, đừng cử động, đừng cử động"
+        },
+        {
+          "start_ms": 154810,
+          "end_ms": 156690,
+          "text": "我起起少来",
+          "translation": "Tôi thức dậy ít thường xuyên hơn"
+        },
+        {
+          "start_ms": 157010,
+          "end_ms": 158690,
+          "text": "这个地方是",
+          "translation": "nơi này là"
+        },
+        {
+          "start_ms": 159130,
+          "end_ms": 160050,
+          "text": "是我",
+          "translation": "đó là tôi"
+        },
+        {
+          "start_ms": 160050,
+          "end_ms": 162210,
+          "text": "光都想的",
+          "translation": "Chỉ muốn nó"
+        },
+        {
+          "start_ms": 162770,
+          "end_ms": 164890,
+          "text": "好与银的",
+          "translation": "tốt và bạc"
+        },
+        {
+          "start_ms": 164890,
+          "end_ms": 166970,
+          "text": "不懂什么",
+          "translation": "Không hiểu gì cả"
+        },
+        {
+          "start_ms": 166970,
+          "end_ms": 176340,
+          "text": "你们要干什么",
+          "translation": "bạn định làm gì"
+        },
+        {
+          "start_ms": 176340,
+          "end_ms": 177740,
+          "text": "不,快走开啊",
+          "translation": "Không, đi nhanh đi"
+        },
+        {
+          "start_ms": 177740,
+          "end_ms": 178540,
+          "text": "我走开啊",
+          "translation": "Để tôi đi đi"
+        },
+        {
+          "start_ms": 178540,
+          "end_ms": 179780,
+          "text": "你刚刚住宿了",
+          "translation": "Bạn vừa ở lại"
+        },
+        {
+          "start_ms": 179780,
+          "end_ms": 181180,
+          "text": "不,不,不",
+          "translation": "không, không, không"
+        },
+        {
+          "start_ms": 181780,
+          "end_ms": 182660,
+          "text": "管不着",
+          "translation": "không thể quan tâm"
+        },
+        {
+          "start_ms": 182660,
+          "end_ms": 183340,
+          "text": "这样吧",
+          "translation": "Cứ thế đi"
+        },
+        {
+          "start_ms": 183340,
+          "end_ms": 184980,
+          "text": "没让你在这城里啊",
+          "translation": "Tôi đã không cho phép bạn vào thành phố này"
+        },
+        {
+          "start_ms": 184980,
+          "end_ms": 186140,
+          "text": "不过条件事",
+          "translation": "Nhưng đó là vấn đề điều kiện"
+        },
+        {
+          "start_ms": 186140,
+          "end_ms": 187340,
+          "text": "你不许再看数了",
+          "translation": "Bạn không được phép đếm nữa"
+        },
+        {
+          "start_ms": 187340,
+          "end_ms": 188340,
+          "text": "不,不,不,不",
+          "translation": "Không, không, không, không"
+        },
+        {
+          "start_ms": 188340,
+          "end_ms": 189740,
+          "text": "打不打呀",
+          "translation": "Đánh nhau hay không?"
+        },
+        {
+          "start_ms": 189740,
+          "end_ms": 191180,
+          "text": "不,不,不,不,不,不,不",
+          "translation": "Không, không, không, không, không, không, không"
+        },
+        {
+          "start_ms": 191180,
+          "end_ms": 192580,
+          "text": "不,不,不",
+          "translation": "không, không, không"
+        },
+        {
+          "start_ms": 193380,
+          "end_ms": 194380,
+          "text": "好 谢谢",
+          "translation": "được rồi cảm ơn bạn"
+        },
+        {
+          "start_ms": 194380,
+          "end_ms": 195380,
+          "text": "兄弟",
+          "translation": "anh trai"
+        },
+        {
+          "start_ms": 195380,
+          "end_ms": 197380,
+          "text": "让薄仲枪在这儿会不会太明显了",
+          "translation": "Có phải là quá rõ ràng nếu có Bạc Trung Cường ở đây?"
+        },
+        {
+          "start_ms": 197380,
+          "end_ms": 199380,
+          "text": "兄弟",
+          "translation": "anh trai"
+        },
+        {
+          "start_ms": 199380,
+          "end_ms": 201380,
+          "text": "我不会有啊",
+          "translation": "Tôi sẽ không có nó"
+        },
+        {
+          "start_ms": 201380,
+          "end_ms": 205200,
+          "text": "你看",
+          "translation": "bạn thấy đấy"
+        },
+        {
+          "start_ms": 205200,
+          "end_ms": 208200,
+          "text": "薄仲枪在这儿就祖不出傻话事吧",
+          "translation": "Bo Zhongqiang không thể làm điều gì ngu ngốc ở đây phải không?"
+        },
+        {
+          "start_ms": 208200,
+          "end_ms": 212340,
+          "text": "好厚啊",
+          "translation": "dày quá"
+        },
+        {
+          "start_ms": 212340,
+          "end_ms": 222180,
+          "text": "薄仲枪",
+          "translation": "Bạc Trung Cường"
+        },
+        {
+          "start_ms": 222180,
+          "end_ms": 223180,
+          "text": "一起来玩意",
+          "translation": "Hãy chơi cùng nhau"
+        },
+        {
+          "start_ms": 225180,
+          "end_ms": 227180,
+          "text": "由我关注枪在",
+          "translation": "Hãy để tôi tập trung vào khẩu súng"
+        },
+        {
+          "start_ms": 227180,
+          "end_ms": 228180,
+          "text": "保证能应用大行啊",
+          "translation": "Đảm bảo có thể sử dụng Dahong"
+        },
+        {
+          "start_ms": 228180,
+          "end_ms": 230180,
+          "text": "你可别偷奔我后腿",
+          "translation": "Đừng đứng sau lưng tôi"
+        },
+        {
+          "start_ms": 231180,
+          "end_ms": 232180,
+          "text": "怎么可能",
+          "translation": "Làm sao có thể được"
+        },
+        {
+          "start_ms": 232180,
+          "end_ms": 234180,
+          "text": "我的足球技术可好了",
+          "translation": "Kỹ năng bóng đá của tôi rất tốt"
+        },
+        {
+          "start_ms": 234180,
+          "end_ms": 235180,
+          "text": "这是黑球",
+          "translation": "Đây là một quả bóng màu đen"
+        },
+        {
+          "start_ms": 235180,
+          "end_ms": 236180,
+          "text": "人球",
+          "translation": "bóng người"
+        },
+        {
+          "start_ms": 236180,
+          "end_ms": 237180,
+          "text": "人球",
+          "translation": "bóng người"
+        },
+        {
+          "start_ms": 239740,
+          "end_ms": 240740,
+          "text": "你",
+          "translation": "bạn"
+        },
+        {
+          "start_ms": 241740,
+          "end_ms": 242740,
+          "text": "你",
+          "translation": "bạn"
+        },
+        {
+          "start_ms": 246740,
+          "end_ms": 247740,
+          "text": "你",
+          "translation": "bạn"
+        },
+        {
+          "start_ms": 256579,
+          "end_ms": 257579,
+          "text": "梁晨",
+          "translation": "Lương Thần"
+        },
+        {
+          "start_ms": 262520,
+          "end_ms": 263520,
+          "text": "真傻风情",
+          "translation": "Thật ngốc nghếch và quyến rũ"
+        },
+        {
+          "start_ms": 264520,
+          "end_ms": 265520,
+          "text": "谁呀",
+          "translation": "Đó là ai?"
+        },
+        {
+          "start_ms": 265520,
+          "end_ms": 266520,
+          "text": "光都加",
+          "translation": "Quảng Đô Gia"
+        },
+        {
+          "start_ms": 266520,
+          "end_ms": 267520,
+          "text": "是李老半的",
+          "translation": "Nó thuộc về ông Lý"
+        },
+        {
+          "start_ms": 267520,
+          "end_ms": 268520,
+          "text": "我都看得怎么样了",
+          "translation": "Làm thế nào để tôi nhìn thấy nó?"
+        },
+        {
+          "start_ms": 268520,
+          "end_ms": 270520,
+          "text": "我明天有两川目头",
+          "translation": "Ngày mai tôi sẽ có hai mắt"
+        },
+        {
+          "start_ms": 270520,
+          "end_ms": 271520,
+          "text": "什么",
+          "translation": "cái gì"
+        },
+        {
+          "start_ms": 271520,
+          "end_ms": 272520,
+          "text": "两川",
+          "translation": "Lương Xuyên"
+        },
+        {
+          "start_ms": 274520,
+          "end_ms": 277200,
+          "text": "对 两层 快点给我看",
+          "translation": "Có, hai lớp. Cho tôi xem nhanh nhé."
+        },
+        {
+          "start_ms": 277200,
+          "end_ms": 278360,
+          "text": "一笔老板",
+          "translation": "một ông chủ"
+        },
+        {
+          "start_ms": 280680,
+          "end_ms": 281920,
+          "text": "怎么就快了",
+          "translation": "Tại sao nó nhanh như vậy?"
+        },
+        {
+          "start_ms": 282160,
+          "end_ms": 283360,
+          "text": "这个李老板",
+          "translation": "Ông chủ Lý này"
+        },
+        {
+          "start_ms": 283360,
+          "end_ms": 284440,
+          "text": "这么热的天",
+          "translation": "Thật là một ngày nóng nực"
+        },
+        {
+          "start_ms": 284440,
+          "end_ms": 286480,
+          "text": "我上哪去弄两层木头啊",
+          "translation": "Tôi có thể lấy hai lớp gỗ ở đâu?"
+        },
+        {
+          "start_ms": 287760,
+          "end_ms": 288840,
+          "text": "远在天边",
+          "translation": "rất xa"
+        },
+        {
+          "start_ms": 288840,
+          "end_ms": 289960,
+          "text": "近在眼前",
+          "translation": "gần trong tầm tay"
+        },
+        {
+          "start_ms": 290240,
+          "end_ms": 292120,
+          "text": "不许两头熊在这里",
+          "translation": "Hai con gấu không được phép ở đây"
+        },
+        {
+          "start_ms": 292120,
+          "end_ms": 293480,
+          "text": "我地想想办法",
+          "translation": "Tôi sẽ nghĩ ra cách"
+        }
+      ],
+      "style": {}
+    }
+  },
+  "video_transform": {
+    "aspect_preset": "source",
+    "crop": "",
+    "scale_width": null,
+    "scale_height": null,
+    "pad_color": "black",
+    "blur_background": false,
+    "flip_horizontal": false,
+    "watermark_path": "",
+    "watermark_margin": 24,
+    "intro_path": "",
+    "outro_path": "",
+    "zoom_keyframes": []
+  },
+  "audio_mix": {
+    "original_audio_volume": 0.45,
+    "dub_audio_volume": 1.35,
+    "background_music_volume": 0.25,
+    "bgm_path": "",
+    "dub_path": "C:\\Users\\truon\\Downloads\\CV\\project14_AInews\\app\\storage\\cache\\auto_pipeline\\521bafbb10f067bc\\tts\\4c2ba98f92af67df\\tts_dub.wav",
+    "dub_offset_ms": 0,
+    "fade_in_ms": 0,
+    "fade_out_ms": 0,
+    "amix_normalize": false,
+    "mute_original_audio": false,
+    "duck_original_audio_when_dub": true,
+    "normalize_loudness": false,
+    "source_separation_provider": ""
+  },
+  "render_config": {
+    "output_path": "C:\\Users\\truon\\Downloads\\CV\\project14_AInews\\outputs\\Dự án chưa đặt tên_final.mp4",
+    "quality": "final",
+    "encoder": "libx264",
+    "crf": 23,
+    "preset": "medium",
+    "fps": null,
+    "burn_subtitles": true,
+    "subtitle_path": "C:\\Users\\truon\\Downloads\\CV\\project14_AInews\\app\\storage\\cache\\auto_pipeline\\521bafbb10f067bc\\vietnamese_subtitle.ass",
+    "use_gpu": false,
+    "preview_seconds": 30,
+    "use_timeline_range": false,
+    "clip_start_ms": 0,
+    "clip_end_ms": null,
+    "expected_output_duration_ms": 293849,
+    "subtitle_font": "Arial",
+    "subtitle_font_size": 0,
+    "subtitle_outline": 2.8,
+    "subtitle_shadow": 1.0,
+    "subtitle_margin_bottom": 0,
+    "subtitle_position_mode": "bottom",
+    "subtitle_custom_y": null,
+    "subtitle_background_box": true,
+    "subtitle_box_opacity": 96,
+    "subtitle_region_blur_enabled": false,
+    "subtitle_region_blur_strength": 6,
+    "subtitle_region_blur_darken": 0.08,
+    "subtitle_region_padding_x": 18,
+    "subtitle_region_padding_y": 10,
+    "old_subtitle_mask_enabled": true,
+    "old_subtitle_mask_mode": "blur",
+    "old_subtitle_mask_x": 0,
+    "old_subtitle_mask_y": 472,
+    "old_subtitle_mask_width": 1024,
+    "old_subtitle_mask_height": 104,
+    "old_subtitle_mask_blur_strength": 10,
+    "old_subtitle_mask_color": "black"
+  },
+  "presets": {},
+  "timeline": {
+    "in_ms": 0,
+    "out_ms": null
+  }
+}

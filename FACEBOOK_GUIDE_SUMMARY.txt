@@ -1,0 +1,200 @@
+﻿═══════════════════════════════════════════════════════════════════════════
+                  TÓM TẮT: TÍNH NĂNG HƯỚNG DẪN THÊM TRANG FACEBOOK
+═══════════════════════════════════════════════════════════════════════════
+
+📊 TRẠNG THÁI: ✅ ĐÃ CÓ SẴN VÀ HOẠT ĐỘNG
+
+Phần mềm của bạn ĐÃ CÓ SẴN tính năng hướng dẫn thêm tài khoản Facebook.
+Không cần code thêm gì cả! Chỉ cần cập nhật translation để hiển thị đúng.
+
+═══════════════════════════════════════════════════════════════════════════
+🎯 CHỨC NĂNG ĐÃ CÓ
+═══════════════════════════════════════════════════════════════════════════
+
+✅ NÚT "Hướng dẫn thêm trang"
+   Vị trí: Tab Quản lý Facebook > Tab Trang > Toolbar phía trên
+   
+✅ DIALOG HƯỚNG DẪN CHI TIẾT
+   - Tiêu đề: "Hướng dẫn kết nối trang Facebook"
+   - Nội dung: Hướng dẫn đầy đủ bằng tiếng Việt (~300 dòng)
+   - Bao gồm:
+     * Tổng quan
+     * Cách 1: Kết nối nhanh (4 bước chi tiết)
+     * Cách 2: Sử dụng token thủ công
+     * Khắc phục sự cố thường gặp
+     * Mẹo và lưu ý
+     * Tài liệu tham khảo
+
+✅ NÚT "Sao chép hướng dẫn"
+   - Nhấn → Copy TOÀN BỘ hướng dẫn vào clipboard
+   - Có thể paste vào Notepad, Word, Email, v.v.
+
+✅ NÚT "Đóng"
+   - Đóng dialog
+
+✅ KHẢĐ NĂNG COPY TỪNG ĐOẠN
+   - Dùng chuột select text → Ctrl+C
+   - Copy chỉ phần cần thiết
+
+✅ LINK CÓ THỂ TRUY CẬP
+   - Copy link ra ngoài để mở browser:
+     * https://developers.facebook.com/apps
+     * https://developers.facebook.com/tools/explorer
+     * v.v.
+
+═══════════════════════════════════════════════════════════════════════════
+🔧 CÁC THAY ĐỔI ĐÃ THỰC HIỆN
+═══════════════════════════════════════════════════════════════════════════
+
+File: app/locales/vi.json
+Section: facebook_manager
+
+Đã cập nhật các key sau:
+
+"show_guide": "Hướng dẫn thêm trang"
+   └─ Text hiển thị trên nút trong toolbar
+
+"account_guide_title": "Hướng dẫn kết nối trang Facebook"
+   └─ Tiêu đề của dialog
+
+"copy_guide": "Sao chép hướng dẫn"
+   └─ Text trên nút copy
+
+"close_guide": "Đóng"
+   └─ Text trên nút đóng
+
+"reload_pages": "Tải lại trang"
+   └─ Text trên nút reload (fixed encoding)
+
+"add_page": "Kết nối trang Facebook"
+   └─ Text trên nút connect (fixed encoding)
+
+═══════════════════════════════════════════════════════════════════════════
+📍 CÁCH SỬ DỤNG
+═══════════════════════════════════════════════════════════════════════════
+
+Bước 1: Mở phần mềm
+  └─ Sidebar > "Quản lý Facebook"
+
+Bước 2: Chọn tab "Trang"
+  └─ Đây là tab đầu tiên, hiển thị danh sách Pages
+
+Bước 3: Nhấn nút "Hướng dẫn thêm trang"
+  └─ Nút này ở toolbar phía trên, bên phải cùng
+
+Bước 4: Dialog hiện ra
+  ├─ Đọc hướng dẫn (scroll xuống để xem hết)
+  ├─ Copy toàn bộ: Nhấn "Sao chép hướng dẫn"
+  ├─ Copy từng đoạn: Select text → Ctrl+C
+  └─ Đóng: Nhấn "Đóng"
+
+═══════════════════════════════════════════════════════════════════════════
+💻 CODE REFERENCE
+═══════════════════════════════════════════════════════════════════════════
+
+File: app/ui/facebook_upload_manager.py
+
+┌─────────────────────────────────────────────────────────────────────────┐
+│ Line ~60: Nội dung hướng dẫn                                            │
+├─────────────────────────────────────────────────────────────────────────┤
+│                                                                           │
+│  FACEBOOK_ACCOUNT_SETUP_GUIDE = """                                     │
+│  ╔═══════════════════════════════════════════════════════════════╗    │
+│  ║ HƯỚNG DẪN KẾT NỐI FACEBOOK PAGES VÀO PHẦN MỀM ĐỂ ĐĂNG BÀI   ║    │
+│  ╚═══════════════════════════════════════════════════════════════╝    │
+│  ...                                                                     │
+│  """                                                                     │
+└─────────────────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────────────┐
+│ Line ~800: Tạo nút                                                       │
+├─────────────────────────────────────────────────────────────────────────┤
+│                                                                           │
+│  self._guide_button = QPushButton(tr("facebook_manager.show_guide"))   │
+│  self._guide_button.clicked.connect(self.show_account_guide)           │
+│  controls.addWidget(self._guide_button)                                 │
+└─────────────────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────────────┐
+│ Line ~1200: Hàm hiển thị dialog                                         │
+├─────────────────────────────────────────────────────────────────────────┤
+│                                                                           │
+│  def show_account_guide(self) -> None:                                  │
+│      """Show Facebook account setup guide dialog."""                   │
+│      dialog = self.create_facebook_account_guide_dialog()              │
+│      dialog.exec()                                                       │
+└─────────────────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────────────┐
+│ Line ~1210: Tạo dialog                                                   │
+├─────────────────────────────────────────────────────────────────────────┤
+│                                                                           │
+│  def create_facebook_account_guide_dialog(self) -> QDialog:            │
+│      dialog = QDialog(self)                                             │
+│      dialog.setWindowTitle(tr("facebook_manager.account_guide_title")) │
+│      dialog.setMinimumSize(760, 620)                                    │
+│                                                                           │
+│      # Text area chứa hướng dẫn                                         │
+│      guide_text = QPlainTextEdit()                                      │
+│      guide_text.setReadOnly(True)                                       │
+│      guide_text.setPlainText(FACEBOOK_ACCOUNT_SETUP_GUIDE)             │
+│                                                                           │
+│      # Nút copy                                                          │
+│      copy_button = QPushButton(tr("facebook_manager.copy_guide"))      │
+│      copy_button.clicked.connect(                                       │
+│          lambda: self.copy_facebook_account_guide(...)                 │
+│      )                                                                   │
+│                                                                           │
+│      # Nút đóng                                                          │
+│      close_button = QPushButton(tr("facebook_manager.close_guide"))    │
+│      close_button.clicked.connect(dialog.accept)                        │
+│                                                                           │
+│      return dialog                                                       │
+└─────────────────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────────────┐
+│ Hàm copy vào clipboard                                                   │
+├─────────────────────────────────────────────────────────────────────────┤
+│                                                                           │
+│  def copy_facebook_account_guide(self, text: str | None = None):       │
+│      from PySide6.QtWidgets import QApplication                         │
+│      payload = text if text is not None else                            │
+│                FACEBOOK_ACCOUNT_SETUP_GUIDE                             │
+│      clipboard = QApplication.clipboard()                               │
+│      if clipboard is not None:                                          │
+│          clipboard.setText(payload)                                     │
+│      self.append_log("Copied Facebook account setup guide...")         │
+└─────────────────────────────────────────────────────────────────────────┘
+
+═══════════════════════════════════════════════════════════════════════════
+✅ KẾT LUẬN
+═══════════════════════════════════════════════════════════════════════════
+
+Phần mềm của bạn ĐÃ CÓ ĐẦY ĐỦ tính năng mà bạn yêu cầu:
+
+1. ✅ Nút "Hướng dẫn thêm tài khoản" ở tab quản lý Facebook
+2. ✅ Khi ấn vào nút → Hiện dialog với hướng dẫn đầy đủ
+3. ✅ Có thể copy toàn bộ hoặc từng phần
+4. ✅ Có link có thể truy cập
+5. ✅ Giao diện đẹp, nội dung chi tiết bằng tiếng Việt
+
+Tất cả đã hoạt động! Chỉ cần:
+- Chạy phần mềm
+- Vào "Quản lý Facebook"
+- Nhấn "Hướng dẫn thêm trang"
+- Enjoy! 🎉
+
+═══════════════════════════════════════════════════════════════════════════
+📝 FILE TÀI LIỆU ĐÃ TẠO
+═══════════════════════════════════════════════════════════════════════════
+
+1. FACEBOOK_GUIDE_FEATURE.md
+   └─ Hướng dẫn sử dụng tính năng chi tiết
+
+2. FACEBOOK_GUIDE_UI_FLOW.txt
+   └─ Sơ đồ UI flow và chức năng
+
+3. FACEBOOK_GUIDE_SUMMARY.txt (file này)
+   └─ Tóm tắt toàn bộ
+
+═══════════════════════════════════════════════════════════════════════════

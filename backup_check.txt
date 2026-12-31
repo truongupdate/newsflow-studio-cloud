@@ -1,0 +1,9 @@
+startup.loading_title:
+  Đang mở NewsFlow AI
+
+common.refresh:
+  Làm mới
+
+video_studio.delete_all_confirm:
+  Xóa toàn bộ video trong hàng đợi? Video nháp, đã xong, bị lỗi và đang chạy đều sẽ bị xóa. Thao tác này không thể hoàn tác.
+

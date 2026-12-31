@@ -1,0 +1,64 @@
+#### temp_vi.json
+  L8 RAW: "loading_title": "Äang má»Ÿ NewsFlow AI",
+      FIX: <no-roundtrip: 'latin-1' codec can't encode character '\u0178' in position 35: ordinal not in range(256)>
+  L9 RAW: "loading_status": "Äang chuáº©n bá»‹ cÆ¡ sá»Ÿ dá»¯ liá»‡u, dá»‹ch vá»¥ vÃ  cÃ i Ä‘áº·t Ä‘Ã£ lÆ°u...",
+      FIX: <no-roundtrip: 'latin-1' codec can't encode character '\u2039' in position 44: ordinal not in range(256)>
+  L10 RAW: "ready": "Sáºµn sÃ ng",
+      FIX: "ready": "Sẵn sàng",
+  L11 RAW: "failed": "Khá»Ÿi Ä‘á»™ng lá»—i: {message}"
+      FIX: <no-roundtrip: 'latin-1' codec can't encode character '\u0178' in position 23: ordinal not in range(256)>
+  L14 RAW: "refresh": "LÃ m má»›i",
+      FIX: <no-roundtrip: 'latin-1' codec can't encode character '\u203a' in position 28: ordinal not in range(256)>
+  L15 RAW: "save": "LÆ°u",
+      FIX: "save": "Lưu",
+
+#### app/ui/reup_tab.py
+  L416 RAW: self.append_log("Đã tạm dừng Reup Queue. Job đang upload sáº½ dừng ở ranh giới bước/job tiáº¿p theo.")
+      FIX: <no-roundtrip: 'latin-1' codec can't encode character '\u0110' in position 25: ordinal not in range(256)>
+  L420 RAW: self.append_log("Đã tiáº¿p tục Reup Queue.")
+      FIX: <no-roundtrip: 'latin-1' codec can't encode character '\u0110' in position 25: ordinal not in range(256)>
+  L587 RAW: self.set_config_summary(["Reup", "nhiá»u nền tảng", "queue thật"])
+      FIX: <no-roundtrip: 'latin-1' codec can't encode character '\u1ec1' in position 55: ordinal not in range(256)>
+  L679 RAW: section = ReupPanel("Cháº¿ đứ đĂng")
+      FIX: <no-roundtrip: 'latin-1' codec can't encode characters in position 35-36: ordinal not in range(256)>
+  L702 RAW: self.youtube_mode_hint = QLabel("Cháº¿ đứ 1 giữ nguyên form upload hiển tại.")
+      FIX: <no-roundtrip: 'latin-1' codec can't encode characters in position 47-48: ordinal not in range(256)>
+  L798 RAW: folder_format_row.addWidget(QLabel("Đá»‹nh dạng"))
+      FIX: <no-roundtrip: 'latin-1' codec can't encode character '\u0110' in position 44: ordinal not in range(256)>
+
+#### app/locales/en.json
+  L926 RAW: "variant_n": "Variant {n} Â· {words} words Â· Score: {score}/10",
+      FIX: "variant_n": "Variant {n} · {words} words · Score: {score}/10",
+  L1200 RAW: "test_ok": "Connected Â· model replied \"{reply}\"",
+      FIX: "test_ok": "Connected · model replied \"{reply}\"",
+
+#### app/core/auto_translate/stages/translate.py
+  L548 RAW: ctx.log(f"DáÂ»â€¹ch: Ã„â€˜ÃƒÂ£ xuáÂºÂ¥t translated.srt/ass -> {translated_srt} | {translated_ass}")
+      FIX: <no-roundtrip: 'latin-1' codec can't encode character '\u20ac' in position 23: ordinal not in range(256)>
+
+#### pyproject.toml
+  L99 RAW: # under scripts/ Ã¢â‚¬â€ none of these ship in the app package or run in CI gates.
+      FIX: <no-roundtrip: 'latin-1' codec can't encode character '\u201a' in position 20: ordinal not in range(256)>
+
+#### modules/nghitts_adapter.py
+  L682 RAW: suspicious_tokens = ("Ã", "Â", "Ä‘", "Äƒ", "Æ°")
+      FIX: <no-roundtrip: 'latin-1' codec can't encode character '\u2018' in position 41: ordinal not in range(256)>
+
+#### docs/hardcoded_vn_full.json
+  L15646 RAW: "text": "HƯỚNG DẪN KẾT NỐI KÊNH YOUTUBE VÀO PHẦN MỀM ĐỂ ĐĂNG VIDEO\n\n═══════════════════════════════════
+      FIX: <no-roundtrip: 'latin-1' codec can't encode characters in position 14-15: ordinal not in range(256)>
+
+#### tests/unit/test_render_backend.py
+  L456 RAW: _plan(lower_third="VnExpress Â· 2026-06-02"),
+      FIX: _plan(lower_third="VnExpress · 2026-06-02"),
+  L525 RAW: "Äá» xuáº¥t pháº¡t náº·ng vÆ°á»£t barie Ä‘Æ°á»ng sáº¯t",
+      FIX: <no-roundtrip: 'latin-1' codec can't encode character '\u2018' in position 51: ordinal not in range(256)>
+  L547 RAW: "Rafale PhÃ¡p báº¯n háº¡ UAV trÃªn khÃ´ng pháº­n Latvia",
+      FIX: "Rafale Pháp bắn hạ UAV trên không phận Latvia",
+  L610 RAW: "GiÃƒÂ¡ vÃƒÂ ng trong nÃ†Â°Ã¡Â»â€ºc giÃ¡ÂºÂ£m khÃƒÂ´ng phanh",
+      FIX: <no-roundtrip: 'latin-1' codec can't encode character '\u0192' in position 12: ordinal not in range(256)>
+  L865 RAW: plan.headline = "Tin Ä‘ang chÃº Ã½"
+      FIX: <no-roundtrip: 'latin-1' codec can't encode character '\u2018' in position 26: ordinal not in range(256)>
+  L869 RAW: banner_label="THá»œI TIáº¾T",
+      FIX: <no-roundtrip: 'latin-1' codec can't encode character '\u0153' in position 26: ordinal not in range(256)>
+

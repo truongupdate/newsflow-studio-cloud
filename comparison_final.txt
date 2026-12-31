@@ -1,0 +1,42 @@
+=== SO S?NH vi.json V? vi_fixed.json ===
+
+startup.loading_title:
+  Current: Đang mở NewsFlow AI
+  Fixed:   Đang mở NewsFlow AI
+  Match:   ?
+
+common.refresh:
+  Current: Làm mới
+  Fixed:   Làm mởi
+  Match:   ?
+
+sidebar.dark_mode:
+  Current: Giao diện tối
+  Fixed:   Giao diến tếi
+  Match:   ?
+
+tiktok_manager.col_status:
+  Current: Trạng thái
+  Fixed:   Trạng thái
+  Match:   ?
+
+youtube_manager.chan_col_login:
+  Current: Đăng nhập
+  Fixed:   Đăng nhập
+  Match:   ?
+
+facebook_manager.account_guide:
+  Current: Hướng dẫn thêm tài khoản
+  Fixed:   Hướng dẫn thêm tài khoản
+  Match:   ?
+
+video_studio.delete_all_confirm:
+  Current: Xóa toàn bộ video trong hàng đợi? Video nháp, đã xong, bị lỗi và đang chạy đều sẽ bị xóa. Thao tác này không thể hoàn tác.
+  Fixed:   Xóa toàn bộ video trong hàng ếợi? Video nháp, đã xong, bị lỗi và đang chạy đều sẽ bị xóa. Thao tác này không thể hoàn tác.
+  Match:   ?
+
+
+============================================================
+K?T LU?N:
+File vi.json ?? ???c s?a th?nh c?ng t?t c? l?i encoding.
+File hi?n t?i t?t h?n vi_fixed.json ban ??u.

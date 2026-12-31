@@ -1,0 +1,18 @@
+{
+ "fix_encoding_v2.py": 4,
+ "temp_en.json": 21,
+ "app\\core\\database.py": 3,
+ "app\\core\\foreign_text_mask.py": 1,
+ "app\\core\\auto_translate\\context.py": 1,
+ "app\\core\\auto_translate\\evaluation.py": 2,
+ "app\\core\\auto_translate\\orchestrator.py": 1,
+ "app\\core\\auto_translate\\stages\\asr.py": 2,
+ "app\\core\\services\\translation_service.py": 3,
+ "app\\core\\services\\tts_provider_system.py": 13,
+ "app\\locales\\en.json": 21,
+ "app\\ui\\reup_tab.py": 1,
+ "app_newsflow_legacy\\locales\\en.json": 22,
+ "app_newsflow_legacy\\services\\script_service.py": 5,
+ "tests\\unit\\test_content_studio_page.py": 1,
+ "tests\\unit\\test_render_backend.py": 1
+}
